@@ -980,7 +980,7 @@ function calcSCT(b,l){
   var xi=shapeFactor(b,l,shape);
   // q = tb*hm (pressure at base level)
   var q;
-  if(h1>0&&h1<hm) q=gam0*h1+gam1*(hm-h1);
+  if(h1>0){var hh=Math.min(h1,hm);q=gam0*hh+gam1*(hm-hh);} // lớp trên dày h1 (h1=hm: toàn bộ phần chôn trong lớp trên)
   else q=gam1*hm;
   var pgh=xi[0]*gam1*Ng*b + xi[1]*q*Nq + xi[2]*c*Nc;
   var P=pgh/2.0; // Fs=2
@@ -1089,7 +1089,7 @@ function buildPA(b,l,pD,sD,idx){
   '<div class="fml-box" style="margin-top:10px"><div class="ftitle">Bước 2: Tính sức chịu tải Terzaghi — φ = '+gv('phi1')+'°</div>'+
   '<div class="frow">Tra bảng: N<sub>γ</sub> = <em>'+sD.Ng.toFixed(2)+'</em> · N<sub>q</sub> = <em>'+sD.Nq.toFixed(2)+'</em> · N<sub>c</sub> = <em>'+sD.Nc.toFixed(2)+'</em></div>'+
   '<div class="frow">ξ₁ = '+(1-0.2*b/l).toFixed(3)+' · ξ₂ = 1 · ξ₃ = '+(1+0.2*b/l).toFixed(3)+'</div>'+
-  '<div class="frow">q = '+(gv('h1_val')>0?gv('gam0')+'×'+gv('h1_val')+'+'+gv('gam1')+'×'+(gv('hm')-gv('h1_val')).toFixed(2):gv('gam1')+'×'+gv('hm'))+' = '+sD.q.toFixed(2)+' kPa</div>'+
+  '<div class="frow">q = '+(gv('h1_val')>0?gv('gam0')+'×'+Math.min(gv('h1_val'),gv('hm'))+'+'+gv('gam1')+'×'+(gv('hm')-Math.min(gv('h1_val'),gv('hm'))).toFixed(2):gv('gam1')+'×'+gv('hm'))+' = '+sD.q.toFixed(2)+' kPa</div>'+
   '<div class="frow">p<sub>gh</sub> = ξ₁·γ₁·N<sub>γ</sub>·b + ξ₂·q·N<sub>q</sub> + ξ₃·c·N<sub>c</sub> = '+sD.pgh.toFixed(2)+' kPa</div>'+
   '<div class="frow">[P] = p<sub>gh</sub>/Fs = '+sD.pgh.toFixed(2)+'/2 = <em>'+sD.P.toFixed(2)+' kPa</em></div>'+
   '</div>'+

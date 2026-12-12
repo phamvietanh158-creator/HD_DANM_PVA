@@ -396,17 +396,19 @@ function renderTableB(){
 /* ── LOOKUP ── */
 var SOIL_DATA_B={};
 function lookupSoilB(i){
-  var sh=parseInt(document.getElementById('shb'+i).value)||0;
+  var el=document.getElementById('shb'+i);
+  if(!el||!SD_B[i])return;
+  var sh=parseInt(el.value)||0;
   if(!sh)return;
-  // Reuse same CSDL as phan1 (112 soil types)
-  var d=SOIL_DATA_B[sh];
+  // Bảng địa chất 112 số hiệu dùng chung (nmong_core.js)
+  var d=NM.soil(sh,SD_B[i].h,SD_B[i].name,i);
   if(d){
-    ['g','WL','WP','del','c','phi','E0'].forEach(function(f){if(d[f]!==undefined)SD_B[i][f]=d[f];});
+    ['g','W','WL','WP','del','c','phi','spt','qc'].forEach(function(f){if(d[f]!==undefined)SD_B[i][f]=d[f];});
     SD_B[i].sh=sh;
     renderTableB();upVizB();
     toast('✓ Tra xong số hiệu '+sh);
   } else {
-    toast('Số hiệu '+sh+' không có trong CSDL — nhập tay');
+    toast('Số hiệu '+sh+' không có trong CSDL (1–112) — nhập tay');
   }
 }
 

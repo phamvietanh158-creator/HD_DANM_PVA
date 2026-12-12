@@ -1293,7 +1293,7 @@ function calcTC(){
   var h0c=+(Dc/1000-0.035).toFixed(3);
   CACHE['ans_h0c']=h0c;
   var Rs=365000; // AIII
-  var Fa=+(Mmax/(0.9*Rs/1000*h0c)*10000).toFixed(2);
+  var Fa=+(Mmax/(0.9*Rs*h0c)*10000).toFixed(2);
   CACHE['ans_Fa-yc']=Fa;
   var h=document.getElementById('tc-formula-hint');
   if(h)h.innerHTML=

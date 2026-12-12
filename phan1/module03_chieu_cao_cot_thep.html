@@ -871,12 +871,12 @@ function calcCotThep(){
   var lng=0.5*(l-lc);
   var p0ng=p0min+(p0max-p0min)*(l-lng)/l;
   var Mng_l=b*lng*lng*(p0ng+2*p0max)/6; // tải phân bố hình thang: ∫₀^lng p(x)·x dx
-  var Fal=Mng_l/(0.9*Rs/1000*h0)*10000; // cm²
+  var Fal=Mng_l/(0.9*Rs*h0)*10000; // cm²
 
   var bng=0.5*(b-bc);
   var pngb=p0tb;
   var Mng_b=pngb*(bng*l)*(bng/2);
-  var Fab=Mng_b/(0.9*Rs/1000*h0)*10000;
+  var Fab=Mng_b/(0.9*Rs*h0)*10000;
 
   CACHE.lng=lng;CACHE.p0ng=p0ng;CACHE.Mng_l=Mng_l;CACHE.Fal=Fal;
   CACHE.bng=bng;CACHE.pngb=pngb;CACHE.Mng_b=Mng_b;CACHE.Fab=Fab;

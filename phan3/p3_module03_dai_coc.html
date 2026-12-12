@@ -1054,7 +1054,7 @@ function sumMom(side){
   // auto Fa
   var h0=CACHE.h0||gv('h0-ct'),Rs=CACHE.RskPa||gv('Rs-ct');
   if(h0&&Rs&&total>0){
-    var Fa=+(total/(0.9*Rs/1000*h0)*10000).toFixed(2);
+    var Fa=+(total/(0.9*Rs*h0)*10000).toFixed(2);
     CACHE['ans_Fa-'+side]=Fa;
     var FaEl=document.getElementById('Fa-'+side);if(FaEl)FaEl.value=Fa;
     var h=document.getElementById('M'+side+'-formula');

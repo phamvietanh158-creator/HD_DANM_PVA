@@ -836,7 +836,7 @@ function calcCotThepB(){
   var cng=0.5*(b-bt);
   var png=c.png||(p0min+(p0max-p0min)*(b-cng)/b);
   var Mng=(p0max+png)/2*cng*1*cng/2; // kNm/m
-  var Fa=Mng/(0.9*Rs/1000/1000*h0)*10000; // cm²/m (Rs Pa → kPa → kN/m²)
+  var Fa=Mng/(0.9*Rs*h0)*10000; // cm²/m (Rs đã tính bằng kPa; M kNm/m, h0 m)
   CACHE.cng_ct=cng;CACHE.png_ct=png;CACHE.Mng_b3=Mng;CACHE.Fa_b=Fa;
   toast('Gợi ý: Fa='+Fa.toFixed(2)+'cm²/m');
   // Update Fapd
