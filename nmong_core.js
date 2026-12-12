@@ -894,12 +894,16 @@ var NM=(function(){
     document.body.insertBefore(hdr,document.body.firstChild.nextSibling||document.body.firstChild);
     var opened=[].slice.call(document.querySelectorAll('.step-body.hide,.card-body.hide'));
     opened.forEach(function(e){e.classList.remove('hide');e.setAttribute('data-nm-hid','1');});
+    // các tab-pane đang ẩn bằng style (vd. P3·M02: SPT / CPT / Vật liệu) cũng phải có mặt trong bản in
+    var panes=[].slice.call(document.querySelectorAll('#m-tb,#m-spt,#m-cpt,#m-vl')).filter(function(e){return e.style.display==='none';});
+    panes.forEach(function(e){e.style.display='block';});
     var oldTitle=document.title;
     document.title=['DoAn_NenMong',sv.mssv||'',(location.pathname.split('/').pop()||'').replace(/\.html$/,''),'de'+de].filter(Boolean).join('_');
     function restore(){
       window.removeEventListener('afterprint',restore);
       if(hdr.parentNode)hdr.parentNode.removeChild(hdr);
       opened.forEach(function(e){e.classList.add('hide');e.removeAttribute('data-nm-hid');});
+      panes.forEach(function(e){e.style.display='none';});
       document.title=oldTitle;
     }
     window.addEventListener('afterprint',restore);
