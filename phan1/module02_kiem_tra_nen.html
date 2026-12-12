@@ -800,6 +800,8 @@ input[readonly]{background:var(--Plt);color:var(--Pdk);font-weight:700;font-fami
   </div>
 </div>
 
+<script src="../nmong_core.js"></script>
+<script>document.addEventListener("DOMContentLoaded",function(){NM.deBar();NM.commaFix();var m={m02_b:"b-final",m02_l:"l-final",m02_S:"S-final"};NM.fill(m,NM.rd(NM.K.p1));NM.autoSave(NM.K.p1,m);});</script>
 <script>
 // =====================================================
 // PHẦN 1 — MODULE 02: Kiểm tra kích thước đáy móng (TTGH 1 + TTGH 2)
@@ -1457,8 +1459,8 @@ function calcDemCat(){
   var calc=document.getElementById('dem-cat-calc');
   if(calc) calc.innerHTML=
     '<div class="ftitle">Công thức thay số — tan30° = '+tan30.toFixed(4)+'</div>'+
-    '<div class="frow">b' = '+b+' + 2×'+hd+'×tan30° = <em>'+bp+' m</em></div>'+
-    '<div class="frow">l' = '+l+' + 2×'+hd+'×tan30° = <em>'+lp+' m</em></div>'+
+    '<div class="frow">b\' = '+b+' + 2×'+hd+'×tan30° = <em>'+bp+' m</em></div>'+
+    '<div class="frow">l\' = '+l+' + 2×'+hd+'×tan30° = <em>'+lp+' m</em></div>'+
     '<div class="frow">p<sub>đáy đệm</sub> = '+N0tc+'/('+bp+'×'+lp+') + '+gdem+'×'+hd+' + '+gtb+'×'+hm+' = <em>'+p_dem+' kPa</em></div>';
   // Update chip answers
   var bpInp=document.getElementById('b-prime');

@@ -386,6 +386,8 @@ input[readonly]{background:var(--Plt);color:var(--Pdk);font-weight:700;font-fami
 </div>
 </main>
 
+<script src="../nmong_core.js"></script>
+<script>document.addEventListener("DOMContentLoaded",function(){NM.deBar();NM.commaFix();});</script>
 <script>
 function toast(m){var t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(function(){t.classList.remove('show');},2600);}
 function gv(id){var e=document.getElementById(id);return e?parseFloat(e.value)||0:0;}

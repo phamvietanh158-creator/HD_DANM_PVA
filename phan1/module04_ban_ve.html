@@ -278,6 +278,8 @@ input:focus,select:focus,textarea:focus{border-color:var(--P);box-shadow:0 0 0 3
 </div>
 </main>
 
+<script src="../nmong_core.js"></script>
+<script>document.addEventListener("DOMContentLoaded",function(){NM.deBar();NM.commaFix();});</script>
 <script>
 function toast(m){var t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(function(){t.classList.remove('show');},2600);}
 function gv(id){var e=document.getElementById(id);return e?parseFloat(e.value)||0:0;}
