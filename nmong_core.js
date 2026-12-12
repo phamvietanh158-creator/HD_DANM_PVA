@@ -721,6 +721,16 @@ var NM=(function(){
     p2.de_so=n;
     wr(K.p2,p2);
   }
+  /* Hệ số a trong E0 = a·qc — bảng "Xác định mô đun biến dạng E0" (sheet BTra_VA của MN_FILE TINH.xlsm), lấy giá trị giữa khoảng.
+     Trong Excel ô a do giảng viên gõ tay nên đây là quy tắc gợi ý; sinh viên có thể sửa E0 ở P3·M01. */
+  function coefA(s){
+    var qc=(num(s.qc)||0)*1000; // kPa
+    if(!s.isDinh)return 2.25;                       // cát: 1,5 – 3
+    var A=num(s.WL)-num(s.WP),B=(s.B===''||s.B===undefined||s.B===null)?((A?(num(s.W)-num(s.WP))/A:0)):num(s.B);
+    if(A>0&&A<7)return 4;                            // cát pha (á cát): 3 – 5
+    if(B<=0.5)return qc>1500?6.5:4.5;                // sét, sét pha dẻo cứng/cứng: 5–8 (qc>1500) hoặc 3–6
+    return qc>700?5.5:4.5;                           // sét, sét pha dẻo mềm/dẻo chảy: 4–7 (qc>700) hoặc 3–6
+  }
   /* ── Phần 3 (móng cọc): đề riêng có 4 lớp đất, tải đổi T → kN ── */
   function seedP3(n,reset){
     var x=DB_P3[n];if(!x)return;
@@ -733,7 +743,7 @@ var NM=(function(){
     p3.soils=x.s.map(function(q,i){
       var s=soil(q[0],q[1],q[2],i);if(!s)return null;
       var B=(s.isDinh&&num(s.WL)-num(s.WP))?(num(s.W)-num(s.WP))/(num(s.WL)-num(s.WP)):'';
-      return {sh:s.sh,name:s.name,h:s.h,spt:s.spt,g:s.g,phi:s.phi,c:s.c,gdn:s.gdn,E0:'',qc:s.qc,B:(B===''?'':+B.toFixed(2)),W:s.W,del:s.del,isDinh:s.isDinh};
+      return {sh:s.sh,name:s.name,h:s.h,spt:s.spt,g:s.g,phi:s.phi,c:s.c,gdn:s.gdn,E0:+(coefA(s)*num(s.qc)).toFixed(2),qc:s.qc,B:(B===''?'':+B.toFixed(2)),W:s.W,del:s.del,isDinh:s.isDinh};
     });
     p3.de_so=n;
     wr(K.p3,p3);
@@ -969,5 +979,5 @@ var NM=(function(){
     document.getElementById('nm-print').addEventListener('click',function(){saveSV();printEvidence();});
   }
 
-  return {K:K,rd:rd,wr:wr,patch:patch,num:num,soil:soil,applyDe:applyDe,fill:fill,autoSave:autoSave,autoRun:autoRun,persistUI:persistUI,commaFix:commaFix,deBar:deBar,printEvidence:printEvidence,LOAD_KEYS:LOAD_KEYS};
+  return {K:K,rd:rd,wr:wr,patch:patch,num:num,soil:soil,coefA:coefA,applyDe:applyDe,fill:fill,autoSave:autoSave,autoRun:autoRun,persistUI:persistUI,commaFix:commaFix,deBar:deBar,printEvidence:printEvidence,LOAD_KEYS:LOAD_KEYS};
 })();
