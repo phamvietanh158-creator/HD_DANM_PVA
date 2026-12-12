@@ -731,7 +731,7 @@ textarea.conc-inp:focus{border-color:var(--P)}
 </div>
 
 <script src="../nmong_core.js"></script>
-<script>document.addEventListener("DOMContentLoaded",function(){NM.deBar();NM.commaFix();var m={m03_abv:"abv",m03_thep_l:"kl-thep-l",m03_thep_b:"kl-thep-b",m03_Pdt:"Pdt",m03_Pcdt:"Pcdt"};NM.fill(m,NM.rd(NM.K.p1));var tm;function soon(){clearTimeout(tm);tm=setTimeout(function(){saveM03(true);},400);}document.addEventListener("input",soon);document.addEventListener("change",soon);window.addEventListener("beforeunload",function(){saveM03(true);});});</script>
+<script>document.addEventListener("DOMContentLoaded",function(){NM.deBar();NM.commaFix();NM.persistUI(NM.K.p1);var m={m03_abv:"abv",m03_thep_l:"kl-thep-l",m03_thep_b:"kl-thep-b",m03_Pdt:"Pdt",m03_Pcdt:"Pcdt"};NM.fill(m,NM.rd(NM.K.p1));var tm;function soon(){clearTimeout(tm);tm=setTimeout(function(){saveM03(true);},400);}document.addEventListener("input",soon);document.addEventListener("change",soon);window.addEventListener("beforeunload",function(){saveM03(true);});});</script>
 <script>
 // =====================================================
 // PHẦN 1 — MODULE 03: Chiều cao móng & Cốt thép

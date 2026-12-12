@@ -330,7 +330,7 @@ input[readonly]{background:var(--Vlt);color:var(--Vdk);font-weight:700;font-fami
 </main>
 
 <script src="../nmong_core.js"></script>
-<script>document.addEventListener("DOMContentLoaded",function(){NM.deBar();NM.commaFix();NM.autoRun(function(){return window.saveM04;},"saveM04");});</script>
+<script>document.addEventListener("DOMContentLoaded",function(){NM.deBar();NM.commaFix();NM.persistUI(NM.K.p3);NM.autoRun(function(){return window.saveM04;},"saveM04");});</script>
 <script>
 /* ══ UTILS ══ */
 function toast(m){var t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(function(){t.classList.remove('show');},2600);}

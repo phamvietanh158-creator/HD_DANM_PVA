@@ -755,6 +755,7 @@ var NM=(function(){
     d.de_so=n;
     wr(K.p1,d);
     var redo=changed||force;
+    if(redo)[K.p1,K.p2,K.p3].forEach(function(k){var o=rd(k);Object.keys(o).forEach(function(q){if(q.indexOf('ui_')===0)delete o[q];});wr(k,o);});
     var p2=rd(K.p2),p3=rd(K.p3);
     if(redo||!p2.N0tt_b)seedP2(n,d,false);
     if(redo||!p3.N0tt)seedP3(n,false);
@@ -815,6 +816,49 @@ var NM=(function(){
     window.addEventListener('beforeunload',function(){if(touched)run();});
   }
 
+  /* ── nhớ MỌI ô nhập của trang (theo id) và khôi phục khi mở lại trang.
+        Lưu ở storeKey.ui_<tên file>. Khôi phục sau window.onload của module rồi bắn sự kiện input/change
+        để các phép tính, chip đúng/sai tự chạy lại. ── */
+  var UI_SKIP={button:1,submit:1,reset:1,file:1,password:1,hidden:1,image:1};
+  function uiName(){return 'ui_'+(location.pathname.split('/').pop()||'index').replace(/\W/g,'_');}
+  function uiFields(){
+    return [].slice.call(document.querySelectorAll('input[id],select[id],textarea[id]')).filter(function(el){
+      return !/^nm-/.test(el.id)&&!UI_SKIP[el.type];
+    });
+  }
+  function persistUI(storeKey){
+    var name=uiName(),t=null,restoring=false;
+    function save(){
+      if(restoring)return;
+      var m={};
+      uiFields().forEach(function(el){m[el.id]=(el.type==='checkbox'||el.type==='radio')?el.checked:el.value;});
+      var d=rd(storeKey);d[name]=m;wr(storeKey,d);
+    }
+    function later(e){
+      if(e&&e.target&&e.target.closest&&e.target.closest('#nm-debar'))return;
+      clearTimeout(t);t=setTimeout(save,400);
+    }
+    document.addEventListener('input',later);
+    document.addEventListener('change',later);
+    window.addEventListener('beforeunload',function(){if(t)save();});
+    window.addEventListener('load',function(){
+      setTimeout(function(){
+        var m=rd(storeKey)[name];if(!m)return;
+        restoring=true;
+        var old=window.toast;window.toast=function(){};
+        try{
+          uiFields().forEach(function(el){
+            if(!(el.id in m))return;
+            var v=m[el.id];
+            if(el.type==='checkbox'||el.type==='radio'){if(el.checked===!!v)return;el.checked=!!v;}
+            else{if(el.value===String(v))return;el.value=v;if(el.tagName==='SELECT'&&el.value!==String(v))return;}
+            try{el.dispatchEvent(new Event('input',{bubbles:true}));el.dispatchEvent(new Event('change',{bubbles:true}));}catch(e){}
+          });
+        }finally{window.toast=old;restoring=false;}
+      },80);
+    });
+  }
+
   /* ── dấu phẩy thập phân: gõ "18,5" trong ô số/chữ → thành 18.5 ── */
   function commaFix(root){
     (root||document).addEventListener('input',function(e){
@@ -855,5 +899,5 @@ var NM=(function(){
     document.getElementById('nm-de').addEventListener('keydown',function(e){if(e.key==='Enter')go();});
   }
 
-  return {K:K,rd:rd,wr:wr,patch:patch,num:num,soil:soil,applyDe:applyDe,fill:fill,autoSave:autoSave,autoRun:autoRun,commaFix:commaFix,deBar:deBar,LOAD_KEYS:LOAD_KEYS};
+  return {K:K,rd:rd,wr:wr,patch:patch,num:num,soil:soil,applyDe:applyDe,fill:fill,autoSave:autoSave,autoRun:autoRun,persistUI:persistUI,commaFix:commaFix,deBar:deBar,LOAD_KEYS:LOAD_KEYS};
 })();
