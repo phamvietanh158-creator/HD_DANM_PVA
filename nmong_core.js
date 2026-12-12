@@ -797,6 +797,24 @@ var NM=(function(){
     return save;
   }
 
+  /* ── tự lưu cho module có sẵn hàm saveXxx(): sau khi SV sửa ô (không lưu khi mới mở trang, tránh ghi đè số 0),
+        gọi hàm lưu sau 0,5 giây, tắt toast. getFn trả về hàm lưu của module. ── */
+  function autoRun(getFn){
+    var touched=false,t=null;
+    function run(){
+      var fn=getFn();if(typeof fn!=='function')return;
+      var old=window.toast;window.toast=function(){};
+      try{fn();}catch(e){}finally{window.toast=old;}
+    }
+    function later(e){
+      if(e&&e.target&&e.target.closest&&e.target.closest('#nm-debar'))return;
+      touched=true;clearTimeout(t);t=setTimeout(run,500);
+    }
+    document.addEventListener('input',later);
+    document.addEventListener('change',later);
+    window.addEventListener('beforeunload',function(){if(touched)run();});
+  }
+
   /* ── dấu phẩy thập phân: gõ "18,5" trong ô số/chữ → thành 18.5 ── */
   function commaFix(root){
     (root||document).addEventListener('input',function(e){
@@ -837,5 +855,5 @@ var NM=(function(){
     document.getElementById('nm-de').addEventListener('keydown',function(e){if(e.key==='Enter')go();});
   }
 
-  return {K:K,rd:rd,wr:wr,patch:patch,num:num,soil:soil,applyDe:applyDe,fill:fill,autoSave:autoSave,commaFix:commaFix,deBar:deBar,LOAD_KEYS:LOAD_KEYS};
+  return {K:K,rd:rd,wr:wr,patch:patch,num:num,soil:soil,applyDe:applyDe,fill:fill,autoSave:autoSave,autoRun:autoRun,commaFix:commaFix,deBar:deBar,LOAD_KEYS:LOAD_KEYS};
 })();
