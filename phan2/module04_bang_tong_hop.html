@@ -643,7 +643,7 @@ window.onload=function(){
     if(d.m03_h) document.getElementById('r-h').value=d.m03_h;
     if(d.m03_h0) document.getElementById('r-h0').value=d.m03_h0;
     if(d.m03_abv) document.getElementById('r-a').value=d.m03_abv;
-    if(d.bt_b) document.getElementById('r-bt').value=d.bt_b;
+    if(d.bt_b) document.getElementById('r-bt').value=d.bt_b*10; // cm → mm
     if(d.mnn_b) document.getElementById('r-mnn').value=d.mnn_b;
     if(d.m02_saved){
       if(d.ptx_b) document.getElementById('r-ptx').value=parseFloat(d.ptx_b).toFixed(2);

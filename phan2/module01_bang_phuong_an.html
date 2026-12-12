@@ -151,7 +151,7 @@ input[readonly]{background:var(--Plt);color:var(--Pdk);font-weight:700;font-fami
 <!-- ══ SỐ LIỆU ══ -->
 <div class="card" id="s-soluieu">
   <div class="card-hd" style="background:var(--Pdk)"><i class="ti ti-file-description"></i>
-    <div><h2>A · Số Liệu Đề Bài — Móng Băng</h2><p>Tải trọng T/m dài · Địa chất dùng chung từ Phần 1</p></div>
+    <div><h2>A · Số Liệu Đề Bài — Móng Băng</h2><p>Tải trọng kN/m dài · Địa chất dùng chung từ Phần 1</p></div>
     <span class="cbadge">Bước 1</span>
   </div>
   <div class="card-body">
@@ -161,19 +161,19 @@ input[readonly]{background:var(--Plt);color:var(--Pdk);font-weight:700;font-fami
     </div>
 
     <!-- Tải trọng móng băng -->
-    <div class="sec-lbl">Tải trọng móng băng (T/m dài)</div>
+    <div class="sec-lbl">Tải trọng móng băng (kN/m dài)</div>
     <div class="warn-box"><i class="ti ti-info-circle" style="font-size:12px;vertical-align:-2px"></i>
-      Móng băng nhận tải trọng <b>phân bố trên 1m dài tường</b>: N₀ (T/m), M₀ (Tm/m), Q₀ (T/m). Đây là tải trọng tại chân tường, chân cột hàng.
+      Móng băng nhận tải trọng <b>phân bố trên 1m dài tường</b>: N₀ (kN/m), M₀ (kN·m/m), Q₀ (kN/m). Đây là tải trọng tại chân tường, chân cột hàng.
     </div>
     <div class="g3" style="margin-bottom:12px">
-      <div class="fg"><div class="fl">N₀<sup>tt</sup> — Lực dọc TT</div><div class="fi"><input type="number" id="N0tt_b" placeholder="40.2" oninput="updStats()"><span class="ut">T/m</span></div></div>
-      <div class="fg"><div class="fl">M₀<sup>tt</sup> — Momen TT</div><div class="fi"><input type="number" id="M0tt_b" placeholder="4.0"><span class="ut">Tm/m</span></div></div>
-      <div class="fg"><div class="fl">Q₀<sup>tt</sup> — Lực ngang TT</div><div class="fi"><input type="number" id="Q0tt_b" placeholder="2.0"><span class="ut">T/m</span></div></div>
+      <div class="fg"><div class="fl">N₀<sup>tt</sup> — Lực dọc TT</div><div class="fi"><input type="number" id="N0tt_b" placeholder="402" oninput="updStats()"><span class="ut">kN/m</span></div></div>
+      <div class="fg"><div class="fl">M₀<sup>tt</sup> — Momen TT</div><div class="fi"><input type="number" id="M0tt_b" placeholder="40"><span class="ut">kN·m/m</span></div></div>
+      <div class="fg"><div class="fl">Q₀<sup>tt</sup> — Lực ngang TT</div><div class="fi"><input type="number" id="Q0tt_b" placeholder="20"><span class="ut">kN/m</span></div></div>
     </div>
     <div class="g3" style="margin-bottom:10px">
-      <div class="fg"><div class="fl">N₀<sup>tc</sup> — Lực dọc TC</div><div class="fi"><input type="number" id="N0tc_b" placeholder="34.96" oninput="updStats()"><span class="ut">T/m</span></div></div>
-      <div class="fg"><div class="fl">M₀<sup>tc</sup> — Momen TC</div><div class="fi"><input type="number" id="M0tc_b" placeholder="3.48"><span class="ut">Tm/m</span></div></div>
-      <div class="fg"><div class="fl">Q₀<sup>tc</sup> — Lực ngang TC</div><div class="fi"><input type="number" id="Q0tc_b" placeholder="1.74"><span class="ut">T/m</span></div></div>
+      <div class="fg"><div class="fl">N₀<sup>tc</sup> — Lực dọc TC</div><div class="fi"><input type="number" id="N0tc_b" placeholder="349.6" oninput="updStats()"><span class="ut">kN/m</span></div></div>
+      <div class="fg"><div class="fl">M₀<sup>tc</sup> — Momen TC</div><div class="fi"><input type="number" id="M0tc_b" placeholder="34.8"><span class="ut">kN·m/m</span></div></div>
+      <div class="fg"><div class="fl">Q₀<sup>tc</sup> — Lực ngang TC</div><div class="fi"><input type="number" id="Q0tc_b" placeholder="17.4"><span class="ut">kN/m</span></div></div>
     </div>
     <div class="g3" style="margin-bottom:10px">
       <div class="fg"><div class="fl">Hệ số vượt tải n = N<sup>tt</sup>/N<sup>tc</sup></div><div class="fi"><input type="number" id="n-vuot" readonly style="background:var(--Plt)"><span class="ut">–</span></div></div>
@@ -420,10 +420,10 @@ function updStats(){
   // Update load viz
   var lv=document.getElementById('load-viz');
   if(lv) lv.innerHTML=
-    '<b>N₀<sup>tt</sup></b> = '+(gv('N0tt_b')||'–')+' T/m<br>'+
-    '<b>M₀<sup>tt</sup></b> = '+(gv('M0tt_b')||'–')+' Tm/m<br>'+
-    '<b>Q₀<sup>tt</sup></b> = '+(gv('Q0tt_b')||'–')+' T/m<br>'+
-    '<b>N₀<sup>tc</sup></b> = '+(gv('N0tc_b')||'–')+' T/m<br>'+
+    '<b>N₀<sup>tt</sup></b> = '+(gv('N0tt_b')||'–')+' kN/m<br>'+
+    '<b>M₀<sup>tt</sup></b> = '+(gv('M0tt_b')||'–')+' kN·m/m<br>'+
+    '<b>Q₀<sup>tt</sup></b> = '+(gv('Q0tt_b')||'–')+' kN/m<br>'+
+    '<b>N₀<sup>tc</sup></b> = '+(gv('N0tc_b')||'–')+' kN/m<br>'+
     '<b>MNN</b> = '+(gv('mnn_b')||'–')+' m';
 }
 
@@ -495,12 +495,12 @@ function saveB01(){
 
 /* ── LOAD EX 176 BANG ── */
 function loadEx176B(){
-  document.getElementById('N0tt_b').value=40.2;
-  document.getElementById('M0tt_b').value=4.0;
-  document.getElementById('Q0tt_b').value=2.0;
-  document.getElementById('N0tc_b').value=34.96;
-  document.getElementById('M0tc_b').value=3.48;
-  document.getElementById('Q0tc_b').value=1.74;
+  document.getElementById('N0tt_b').value=402;
+  document.getElementById('M0tt_b').value=40;
+  document.getElementById('Q0tt_b').value=20;
+  document.getElementById('N0tc_b').value=349.6;
+  document.getElementById('M0tc_b').value=34.8;
+  document.getElementById('Q0tc_b').value=17.4;
   document.getElementById('bt_b').value=25;
   document.getElementById('mnn_b').value=4.9;
   // Địa chất cùng đề 176 như móng đơn

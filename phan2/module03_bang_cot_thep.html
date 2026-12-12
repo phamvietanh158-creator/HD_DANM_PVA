@@ -835,7 +835,7 @@ function calcCotThepB(){
   var p0min=c.p0min||gv('p0min_b');
   var cng=0.5*(b-bt);
   var png=c.png||(p0min+(p0max-p0min)*(b-cng)/b);
-  var Mng=(p0max+png)/2*cng*1*cng/2; // kNm/m
+  var Mng=cng*cng/6*(2*p0max+png); // kNm/m — công thức chính xác cho tải hình thang (như file Excel bộ môn)
   var Fa=Mng/(0.9*Rs*h0)*10000; // cm²/m (Rs đã tính bằng kPa; M kNm/m, h0 m)
   CACHE.cng_ct=cng;CACHE.png_ct=png;CACHE.Mng_b3=Mng;CACHE.Fa_b=Fa;
   toast('Gợi ý: Fa='+Fa.toFixed(2)+'cm²/m');
@@ -934,7 +934,7 @@ window.onload=function(){
     if(d2.Q0tt_b){document.getElementById('Q0tt_b3').value=d2.Q0tt_b;}
     if(d2.hm_b){document.getElementById('hm_b3').value=d2.hm_b;}
     if(d2.b_bang){document.getElementById('b_b3').value=d2.b_bang;}
-    if(d2.bt_b){document.getElementById('bt_b3').value=d2.bt_b;}
+    if(d2.bt_b){document.getElementById('bt_b3').value=d2.bt_b*10; /* nmong_p2.bt_b tính bằng cm → ô này mm */}
     if(d2.ht_b){document.getElementById('ht_b3').value=d2.ht_b;}
     if(d2.m03_h){document.getElementById('h_mob').value=d2.m03_h;updH0B();}
     if(d2.m03_mac_bt){document.getElementById('mac-bt').value=d2.m03_mac_bt;updVL();}

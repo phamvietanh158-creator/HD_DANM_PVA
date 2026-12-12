@@ -246,7 +246,7 @@ var DB_DE={
   210:{N0tt:647,M0tt:84,Q0tt:17,N0tc:563,M0tc:73,Q0tc:15,bc:300,lc:350,mnn:6.8,soils:[{sh:35,h:3.7,name:'Sét-d.mềm'},{sh:37,h:3.6,name:'Á cát-d.cứng'},{sh:100,h:0,name:'C.vừa-chặt'}]}
 };
 
-// ═══ DB_P2: tải trọng MÓNG BĂNG theo đề (T/m dài, tính toán) = [N0tt, M0tt, Q0tt, bt(cm)] — nguồn: MN_FILE TINH.xlsm, sheet 'Đề MN' ═══
+// ═══ DB_P2: tải trọng MÓNG BĂNG theo đề (T/m dài, tính toán; seedP2 đổi sang kN/m) = [N0tt, M0tt, Q0tt, bt(cm)] — nguồn: MN_FILE TINH.xlsm, sheet 'Đề MN' ═══
 var DB_P2={
   1:[35.9,2.87,1.44,25],
   2:[37.3,3.36,1.46,25],
@@ -710,9 +710,11 @@ var NM=(function(){
   function seedP2(n,d1,reset){
     var x=DB_P2[n];if(!x)return;
     var p2=reset?{}:rd(K.p2);
+    var r1=function(v){return Math.round((+v)*10+1e-6)/10;};          // file Excel làm tròn tải tính toán (T/m) 1 chữ số thập phân
+    var kn=function(v){return +(r1(v)*10).toFixed(1);};     // app dùng kN/m, kN.m/m
     var tc=function(v){return +(v/1.15).toFixed(2);};
-    p2.N0tt_b=x[0];p2.M0tt_b=x[1];p2.Q0tt_b=x[2];
-    p2.N0tc_b=tc(x[0]);p2.M0tc_b=tc(x[1]);p2.Q0tc_b=tc(x[2]);
+    p2.N0tt_b=kn(x[0]);p2.M0tt_b=kn(x[1]);p2.Q0tt_b=kn(x[2]);
+    p2.N0tc_b=tc(p2.N0tt_b);p2.M0tc_b=tc(p2.M0tt_b);p2.Q0tc_b=tc(p2.Q0tt_b);
     p2.bt_b=x[3];
     if(d1.mnn!==undefined)p2.mnn_b=d1.mnn;
     p2.soils=d1.soils;
