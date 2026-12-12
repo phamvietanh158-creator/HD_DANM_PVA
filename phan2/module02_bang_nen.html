@@ -708,10 +708,11 @@ input[readonly]{background:var(--Plt);color:var(--Pdk);font-weight:700;font-fami
       <div class="step-body">
         <div class="g3" style="margin-bottom:10px">
           <div class="fg"><div class="fl">Chiều dày đệm cát h<sub>đ</sub> (m)</div><div class="fi"><input type="number" id="hd_b" placeholder="VD: 1.8" oninput="calcDemCat_b()"><span class="ut">m</span></div></div>
-          <div class="fg"><div class="fl">γ đệm cát (kN/m³)</div><div class="fi"><input type="number" id="g_dem_b" value="18.5" oninput="calcDemCat_b()"><span class="ut">kN/m³</span></div></div>
+          <div class="fg"><div class="fl">γ đệm cát (kN/m³)</div><div class="fi"><input type="number" id="g_dem_b" value="18.8" oninput="calcDemCat_b()"><span class="ut">kN/m³</span></div></div>
           <div class="fg"><div class="fl">b móng đã chọn (m)</div><div class="fi"><input type="number" id="b_dem_b" placeholder="b" oninput="calcDemCat_b()"><span class="ut">m</span></div></div>
         </div>
-        <div class="g2" style="margin-bottom:12px">
+        <div class="g3" style="margin-bottom:12px">
+          <div class="fg"><div class="fl">φ đệm cát (đầm chặt) (°)</div><div class="fi"><input type="number" id="phi_dem_b" value="33" oninput="calcDemCat_b()"><span class="ut">°</span></div></div>
           <div class="fg"><div class="fl">φ lớp đất TN dưới đệm (°)</div><div class="fi"><input type="number" id="phi_tn_b" placeholder="VD: 28" oninput="calcDemCat_b()"><span class="ut">°</span></div></div>
           <div class="fg"><div class="fl">c lớp đất TN dưới đệm (kPa)</div><div class="fi"><input type="number" id="c_tn_b" placeholder="VD: 0" oninput="calcDemCat_b()"><span class="ut">kPa</span></div></div>
         </div>
@@ -965,7 +966,7 @@ function layersB(){
       var a=2,dinh=!!s.isDinh;
       if(dinh){var A=(parseFloat(s.WL)||0)-(parseFloat(s.WP)||0);a=(A>0&&A<7)?4:6;}
       L.push({top:t,bot:bot,g:parseFloat(s.g)||19,E0:parseFloat(s.E0)||((parseFloat(s.qc)||0)*a),
-        ep:(dinh&&s.ep&&s.ep.length>=4)?s.ep:null,name:s.name||('Lớp '+(i+1))});
+        ep:(dinh&&s.ep&&s.ep.length>=4)?s.ep:null,name:s.name||('Lớp '+(i+1)),phi:parseFloat(s.phi)||0,c:parseFloat(s.c)||0,gdn:parseFloat(s.gdn)||0});
       t=bot;
     });
   }
@@ -1250,6 +1251,16 @@ function lunCalcB(b,hiUse){
   var hm=gv('hm_b'),mnn=gv('mnn_b')||1e9,N0tc=gv('N0tc_b'),gtb=gv('gtb_bang')||20;
   var ptx=N0tc/b+gtb*hm,sbt0=sbtBaseB(hm),pgl=ptx-sbt0;
   var L=layersB(),hiMax=(hiUse>0)?hiUse:b/4;
+  var hdem=gv('hd_b');  // đã nhập đệm cát ở mục 2.x ⇒ tính lún nền gia cố đệm cát (đệm thay đất dưới đáy móng, E0=35 MPa, PP2 như Excel)
+  if(hdem>0){
+    var L2=[],cush={name:'Đệm cát',top:hm,bot:hm+hdem,g:gv('g_dem_b')||18.8,E0:35,ep:null};
+    L.forEach(function(s){
+      if(s.bot<=hm||s.top>=hm+hdem){L2.push(s);return;}
+      if(s.top<hm)L2.push({name:s.name,top:s.top,bot:hm,g:s.g,E0:s.E0,ep:s.ep});
+      if(s.bot>hm+hdem)L2.push({name:s.name,top:hm+hdem,bot:s.bot,g:s.g,E0:s.E0,ep:s.ep});
+    });
+    L2.push(cush);L2.sort(function(x,y){return x.top-y.top;});L=L2;
+  }
   var rows=[],zcum=0,prevSbt=sbt0,prevE=0,prevG=0,stop=false,S=0;
   for(var k=0;k<L.length&&!stop;k++){
     var s=L[k],start=Math.max(hm,s.top);if(s.bot<=start)continue;
@@ -1321,19 +1332,37 @@ function chkS_b(){
 
 /* ══ ĐỆM CÁT ══ */
 function calcDemCat_b(){
-  var hd=gv('hd_b'),b=gv('b_dem_b'),gdem=gv('g_dem_b')||18.5;
-  var N0tc=gv('N0tc_b'),hm=gv('hm_b'),gtb=gv('gtb_bang')||20;
+  var hd=gv('hd_b'),b=gv('b_dem_b'),gdem=gv('g_dem_b')||18.8,phid=gv('phi_dem_b')||33;
+  var N0tc=gv('N0tc_b'),hm=gv('hm_b'),gtb=gv('gtb_bang')||20,mnn=gv('mnn_b')||1e9;
+  var phitn=gv('phi_tn_b'),ctn=gv('c_tn_b');
   if(!hd||!b)return;
   var tan30=Math.tan(30*Math.PI/180);
   var bp=+(b+2*hd*tan30).toFixed(3);
-  var pdem=+(N0tc/bp+gdem*hd+gtb*hm).toFixed(2);
-  CACHE.ans_b_prime_b=bp;CACHE.ans_p_dem_b=pdem;
+  var sbt0=sbtBaseB(hm),ptx=N0tc/b+gtb*hm,pgl=ptx-sbt0;
+  // ① SCT của đệm cát (Terzaghi móng băng ξ=1, c=0, Fs=2) — như khối "K.TRA SCT CỦA ĐỆM CÁT" trong Excel
+  var td=getTerzB(phid),pgh1=0.5*gdem*b*td.Ng+sbt0*td.Nq,Pd=pgh1/2;
+  var pmax=ptx+6*gv('M0tc_b')/(b*b),pmin=ptx-6*gv('M0tc_b')/(b*b);
+  var ok1=ptx<=Pd&&pmax<=1.2*Pd&&pmin>=0;
+  // ② Tại đáy đệm: b' = b + 2·hđ·tan30°, lớp đất thiên nhiên dưới đệm
+  var Hqu=hm+hd,sl=null;
+  layersB().forEach(function(s){if(Hqu>=s.top&&Hqu<s.bot)sl=s;});
+  var g2=sl?(Hqu>mnn?(sl.gdn||(sl.g-10)):sl.g):19;
+  var tt=getTerzB(phitn),q2=sbt0+gdem*hd;
+  var pgh2=0.5*g2*bp*tt.Ng+q2*tt.Nq+ctn*tt.Nc,Ptn=pgh2/2;
+  var kz=getKz(hd/b),sig=+(q2+kz*pgl).toFixed(2);
+  var ok2=sig<=Ptn;
+  CACHE.ans_b_prime_b=bp;CACHE.ans_p_dem_b=sig;CACHE.ans_P_dem_tn_b=+Ptn.toFixed(1);CACHE.ans_Pdem_b=+Pd.toFixed(1);
   var calc=document.getElementById('dem-cat-calc-b');
   if(calc)calc.innerHTML=
     '<div class="ftitle">Công thức thay số — Móng băng (mở rộng 1 chiều · tan30°='+tan30.toFixed(4)+')</div>'+
     '<div class="frow">b\' = '+b+' + 2×'+hd+'×tan30° = <em>'+bp+' m</em></div>'+
-    '<div class="frow">p<sub>đáy đệm</sub> = '+N0tc+'/'+bp+' + '+gdem+'×'+hd+' + '+gtb+'×'+hm+' = <em>'+pdem+' kPa</em></div>';
+    '<div class="frow">σ<sub>bt0</sub> = <em>'+sbt0.toFixed(2)+' kPa</em> · p<sub>gl</sub> = '+ptx.toFixed(2)+' − '+sbt0.toFixed(2)+' = <em>'+pgl.toFixed(2)+' kPa</em></div>'+
+    '<div class="frow">q\' = '+sbt0.toFixed(2)+' + '+gdem+'×'+hd+' = <em>'+q2.toFixed(2)+' kPa</em> · k<sub>z</sub>(h<sub>đ</sub>/b='+(hd/b).toFixed(3)+') = <em>'+kz.toFixed(3)+'</em></div>'+
+    '<div class="frow">σ<sub>đáy đệm</sub> = '+q2.toFixed(2)+' + '+kz.toFixed(3)+'×'+pgl.toFixed(2)+' = <em>'+sig+' kPa</em></div>'+
+    '<div class="frow">① [P]<sub>đệm</sub> = '+Pd.toFixed(1)+' kPa — p<sub>tx</sub>='+ptx.toFixed(1)+(ptx<=Pd?' ≤ ':' > ')+'[P]; p<sub>max</sub>='+pmax.toFixed(1)+(pmax<=1.2*Pd?' ≤ ':' > ')+'1,2[P] → <em>'+(ok1?'✓ đạt':'✗ không đạt')+'</em></div>'+
+    '<div class="frow">② [P]<sub>TN</sub> tại đáy đệm = <em>'+Ptn.toFixed(1)+' kPa</em> (lớp "'+(sl&&sl.name||'?')+'") → σ<sub>đáy đệm</sub> '+(ok2?'≤':'>')+' [P]<sub>TN</sub> → <em>'+(ok2?'✓ đạt':'✗ không đạt')+'</em></div>';
   ['b_prime_b','p_dem_b'].forEach(function(id){var el=document.getElementById(id);if(el&&el.value)chkFill(id,0,1);});
+  chkDemCat_b();
 }
 
 function chkDemCat_b(){
@@ -1341,8 +1370,9 @@ function chkDemCat_b(){
   var Ptn=parseFloat(document.getElementById('P_dem_tn_b').value)||0;
   if(!Ptn||!pdem)return;
   var ok=pdem<=Ptn;
-  var chip=document.getElementById('ck-P_dem_tn_b');
-  if(chip){chip.className='chip '+(ok?'ok':'no');chip.textContent=ok?'✓':'✗';}
+  var chip=document.getElementById('ck-P_dem_tn_b'),ref=CACHE.ans_P_dem_tn_b;
+  var okP=ref?Math.abs(Ptn-ref)<=Math.max(5,0.03*ref):ok;
+  if(chip){chip.className='chip '+(okP?'ok':'no');chip.textContent=okP?'✓':'✗';}
   var v=document.getElementById('dem-cat-verdict-b');
   if(v)v.innerHTML=ok?
     '<div class="succ-box"><b>✓ Đệm cát hợp lý:</b> p<sub>đáy</sub>='+pdem.toFixed(1)+'kPa ≤ [P]<sub>TN</sub>='+Ptn+'kPa.</div>':

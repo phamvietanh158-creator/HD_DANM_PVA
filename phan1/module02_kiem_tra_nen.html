@@ -636,8 +636,8 @@ input[readonly]{background:var(--Plt);color:var(--Pdk);font-weight:700;font-fami
         <div class="fml-box">
           <div class="ftitle">Công thức tính đệm cát — Góc phân tán α = 30°</div>
           <div class="frow"><em>b' = b + 2·h<sub>đ</sub>·tan30°</em> &nbsp;·&nbsp; <em>l' = l + 2·h<sub>đ</sub>·tan30°</em></div>
-          <div class="frow"><em>p<sub>đáy đệm</sub></em> = N₀<sup>tc</sup>/(b'·l') + γ̄<sub>đệm</sub>·h<sub>đ</sub> + γ̄·h<sub>m</sub></div>
-          <div class="frow"><em>Điều kiện:</em> p<sub>đáy đệm</sub> ≤ [P]<sub>đất thiên nhiên</sub></div>
+          <div class="frow"><em>σ<sub>đáy đệm</sub></em> = σ<sub>bt</sub>(h<sub>m</sub>+h<sub>đ</sub>) + k₀(h<sub>đ</sub>/b ; l/b)·p<sub>gl</sub> &nbsp;(σ<sub>bt</sub> = Σγ·h gồm cả đệm cát; p<sub>gl</sub> = p<sub>tx</sub> − σ<sub>bt0</sub>)</div>
+          <div class="frow"><em>Điều kiện 1:</em> p<sub>tx</sub> ≤ [P]<sub>đệm</sub> (Terzaghi với φ, γ của đệm cát, c=0) &nbsp;·&nbsp; <em>Điều kiện 2:</em> σ<sub>đáy đệm</sub> ≤ [P]<sub>đất thiên nhiên</sub> (Terzaghi tại đáy đệm, b')</div>
           <div style="font-size:.75rem;color:var(--muted);margin-top:4px">
             h<sub>đ</sub>: chiều dày đệm cát &nbsp;·&nbsp; tan30° ≈ 0.577 &nbsp;·&nbsp; [P] tính cho lớp đất thiên nhiên bên dưới đệm
           </div>
@@ -657,10 +657,11 @@ input[readonly]{background:var(--Plt);color:var(--Pdk);font-weight:700;font-fami
       <div class="step-body">
         <div class="g3" style="margin-bottom:10px">
           <div class="fg"><div class="fl">Chiều dày đệm cát h<sub>đ</sub></div><div class="fi"><input type="number" id="hd" placeholder="VD: 1.8" oninput="calcDemCat()"><span class="ut">m</span></div></div>
-          <div class="fg"><div class="fl">γ đệm cát</div><div class="fi"><input type="number" id="g-dem" value="18.5" oninput="calcDemCat()"><span class="ut">kN/m³</span></div></div>
+          <div class="fg"><div class="fl">γ đệm cát</div><div class="fi"><input type="number" id="g-dem" value="18.8" oninput="calcDemCat()"><span class="ut">kN/m³</span></div></div>
           <div class="fg"><div class="fl">b×l móng (đã chọn)</div><div class="fi"><input type="number" id="b-dem" placeholder="b" oninput="calcDemCat()" style="width:60px"><span style="margin:0 4px">×</span><input type="number" id="l-dem" placeholder="l" oninput="calcDemCat()" style="width:60px"><span class="ut">m</span></div></div>
         </div>
-        <div class="g2" style="margin-bottom:12px">
+        <div class="g3" style="margin-bottom:12px">
+          <div class="fg"><div class="fl">φ đệm cát (đầm chặt)</div><div class="fi"><input type="number" id="phi-dem" value="33" oninput="calcDemCat()"><span class="ut">°</span></div></div>
           <div class="fg"><div class="fl">φ lớp đất thiên nhiên dưới đệm</div><div class="fi"><input type="number" id="phi-tn" placeholder="VD: 34" oninput="calcDemCat()"><span class="ut">°</span></div></div>
           <div class="fg"><div class="fl">c lớp đất thiên nhiên dưới đệm</div><div class="fi"><input type="number" id="c-tn" placeholder="VD: 0" oninput="calcDemCat()"><span class="ut">kPa</span></div></div>
         </div>
@@ -705,7 +706,7 @@ input[readonly]{background:var(--Plt);color:var(--Pdk);font-weight:700;font-fami
         <div id="dem-cat-calc" class="fml-box" style="margin-bottom:10px">Nhập thông số ở bước A để xem công thức thay số.</div>
         <div class="ans-row"><span class="ans-label">📌 Bước 1: b' = b + 2·h<sub>đ</sub>·tan30°</span><input class="ans-inp" id="b-prime" type="number" step="0.01" placeholder="?" oninput="chkFill('b-prime', 0, 0.05)"><span class="ans-unit">m</span><span class="chip" id="chip-b-prime"></span></div>
         <div class="ans-row"><span class="ans-label">📌 Bước 1: l' = l + 2·h<sub>đ</sub>·tan30°</span><input class="ans-inp" id="l-prime" type="number" step="0.01" placeholder="?" oninput="chkFill('l-prime', 0, 0.05)"><span class="ans-unit">m</span><span class="chip" id="chip-l-prime"></span></div>
-        <div class="ans-row"><span class="ans-label">📌 Bước 2: p<sub>đáy đệm</sub> = N₀<sup>tc</sup>/(b'·l') + γ<sub>đệm</sub>·h<sub>đ</sub> + γ̄·h<sub>m</sub></span><input class="ans-inp" id="p-dem" type="number" step="0.1" placeholder="?" oninput="chkFill('p-dem', 0, 1)"><span class="ans-unit">kPa</span><span class="chip" id="chip-p-dem"></span></div>
+        <div class="ans-row"><span class="ans-label">📌 Bước 2: σ<sub>đáy đệm</sub> = σ<sub>bt</sub>(h<sub>m</sub>+h<sub>đ</sub>) + k₀·p<sub>gl</sub></span><input class="ans-inp" id="p-dem" type="number" step="0.1" placeholder="?" oninput="chkFill('p-dem', 0, 1)"><span class="ans-unit">kPa</span><span class="chip" id="chip-p-dem"></span></div>
       </div>
     </div>
 
@@ -717,12 +718,12 @@ input[readonly]{background:var(--Plt);color:var(--Pdk);font-weight:700;font-fami
       </div>
       <div class="step-body">
         <div class="theory"><div class="theory-lbl"><i class="ti ti-book" style="font-size:12px"></i> Tính [P] tại đáy đệm cát (lớp đất thiên nhiên bên dưới)</div>
-          Dùng công thức Terzaghi với: <b>b = b'</b> (bề rộng quy đổi), <b>γ, φ, c</b> của lớp đất thiên nhiên bên dưới, <b>q = γ̄·(h<sub>m</sub> + h<sub>đ</sub>)</b>.
+          Dùng công thức Terzaghi với: <b>b = b'</b> (bề rộng quy đổi), <b>γ, φ, c</b> của lớp đất thiên nhiên bên dưới, <b>q' = σ<sub>bt</sub> tại đáy đệm (= σ<sub>bt0</sub> + γ<sub>đệm</sub>·h<sub>đ</sub>)</b>.
         </div>
         <div class="fml-box">
           <div class="ftitle">Sức chịu tải Terzaghi tại đáy đệm cát — tra bảng N theo φ<sub>TN</sub></div>
           <div class="frow">p<sub>gh</sub> = 0,5·ξ₁·γ<sub>TN</sub>·N<sub>γ</sub>·b' + ξ₂·q'·N<sub>q</sub> + ξ₃·c<sub>TN</sub>·N<sub>c</sub></div>
-          <div class="frow">q' = γ̄·(h<sub>m</sub> + h<sub>đ</sub>) &nbsp;·&nbsp; [P]<sub>TN</sub> = p<sub>gh</sub>/2.0</div>
+          <div class="frow">q' = σ<sub>bt0</sub> + γ<sub>đệm</sub>·h<sub>đ</sub> &nbsp;·&nbsp; [P]<sub>TN</sub> = p<sub>gh</sub>/2.0</div>
         </div>
         <div class="earth-box"><i class="ti ti-pencil" style="font-size:12px;vertical-align:-2px"></i>
           Tra bảng Terzaghi theo φ<sub>TN</sub> đã nhập ở bước A → tính tay → điền [P].
@@ -856,6 +857,7 @@ var SIZES=[]; // [{b,l}]
 var RESULTS=[]; // [{ptb,pmax,pmin,P,ok_tech,ok_econ,pct}]
 var M02_SOILS=null; // soil array from module01
 var M02_LOP_IDX=0;  // 0-indexed bearing layer
+var M02_DEM=false;  // true khi Module 01 chọn PA2 (nền gia cố đệm cát)
 
 // Component bảng tra chuẩn (dùng lại từ M01)
 function mkLookupTable(title,ref,location,howto,tableHtml,note){
@@ -1222,6 +1224,18 @@ function lunCalc(b,l,hiUse){
   } else {
     L.push({name:'Lớp đặt móng',top:0,bot:Infinity,g:(uiL[0]||{}).g||19,E0:(uiL[0]||{}).E0||10,ep:null});
   }
+  // Nền gia cố đệm cát (PA2): đệm thay đất dưới đáy móng trên chiều dày h_đ, E₀ đệm = 35 MPa, PP2 (như file Excel)
+  var hdem=(M02_DEM||gv('hd')>0&&M02_DEM)?gv('hd'):0;
+  if(hdem>0){
+    var L2=[],cush={name:'Đệm cát',top:hm,bot:hm+hdem,g:gv('g-dem')||18.5,E0:gv('E0-dem')||35,ep:null};
+    L.forEach(function(s){
+      if(s.bot<=hm||s.top>=hm+hdem){L2.push(s);return;}
+      if(s.top<hm)L2.push({name:s.name,top:s.top,bot:hm,g:s.g,E0:s.E0,ep:s.ep});
+      if(s.bot>hm+hdem)L2.push({name:s.name,top:hm+hdem,bot:s.bot,g:s.g,E0:s.E0,ep:s.ep});
+    });
+    L2.push(cush);L2.sort(function(x,y){return x.top-y.top;});
+    L=L2;
+  }
   // σbt tại đáy móng
   var sbt0=0;
   L.forEach(function(s){
@@ -1498,45 +1512,71 @@ function showLop2HintAndWrap(){
 }
 
 // ═══ ĐỆM CÁT: mở rộng đáy qua lớp đệm b'=b+2·hd·tan30°; tính p đáy đệm; chkDemCat so với [P]TN ═══
-var DEM_ANS={bprime:0,lprime:0,pdem:0};
+var DEM_ANS={bprime:0,lprime:0,pdem:0,Ptn:0,Pdem:0};
+function demLayerAt(z){ // lớp đất tại độ sâu z (m) từ mặt đất
+  var S=(typeof M02_SOILS!=='undefined'&&M02_SOILS)?M02_SOILS:[],acc=0;
+  for(var i=0;i<S.length;i++){
+    var h=parseFloat(S[i].h);var bot=(h>0)?acc+h:1e9;
+    if(z<bot)return S[i];
+    acc=bot;
+  }
+  return S.length?S[S.length-1]:null;
+}
 function calcDemCat(){
-  var hd=parseFloat(document.getElementById('hd').value)||0;
-  var b=parseFloat(document.getElementById('b-dem').value)||0;
-  var l=parseFloat(document.getElementById('l-dem').value)||0;
-  var gdem=parseFloat(document.getElementById('g-dem').value)||18.5;
-  var N0tc=parseFloat(document.getElementById('N0tc').value)||0;
-  var hm=parseFloat(document.getElementById('hm').value)||0;
-  var gtb=parseFloat(document.getElementById('gamma_tb').value)||20;
+  var hd=gv('hd'),b=gv('b-dem'),l=gv('l-dem'),gdem=gv('g-dem')||18.5,phid=gv('phi-dem')||33;
+  var N0tc=gv('N0tc'),M0tc=gv('M0tc'),hm=gv('hm'),gtb=gv('gamma_tb')||20,mnn=gv('mnn')||1e9;
+  var phitn=gv('phi-tn'),ctn=gv('c-tn'),shape=sv('shape');
   if(!hd||!b||!l) return;
-  var tan30=Math.tan(30*Math.PI/180); // 0.5774
-  var bp=+(b+2*hd*tan30).toFixed(3);
-  var lp=+(l+2*hd*tan30).toFixed(3);
-  var p_dem=+(N0tc/(bp*lp)+gdem*hd+gtb*hm).toFixed(2);
-  DEM_ANS.bprime=bp; DEM_ANS.lprime=lp; DEM_ANS.pdem=p_dem;
-  // Update calc box with substituted formula
+  var tan30=Math.tan(30*Math.PI/180);
+  var bp=+(b+2*hd*tan30).toFixed(3),lp=+(l+2*hd*tan30).toFixed(3);
+  var L=lunCalc(b,l,0),sbt0=L.sbt0,ptx=L.ptx,pgl=L.pgl;
+  var pmax=ptx+6*M0tc/(b*l*l),pmin=ptx-6*M0tc/(b*l*l);
+  // ① SCT của chính đệm cát (Terzaghi, c=0, Fs=2) — như khối "K.TRA SCT CỦA ĐỆM CÁT" trong file Excel
+  var td=getTerz(phid),xi1=shapeFactor(b,l,shape);
+  var pgh1=0.5*xi1[0]*gdem*td[0]*b+xi1[1]*sbt0*td[1];
+  var Pd=pgh1/2;
+  var ok1=ptx<=Pd&&pmax<=1.2*Pd&&pmin>=0;
+  // ② Tại đáy đệm: khối móng quy ước b'×l', lớp đất thiên nhiên dưới đệm
+  var Hqu=hm+hd,sl=demLayerAt(Hqu);
+  var g2=sl?(Hqu>mnn?(parseFloat(sl.gdn)||((parseFloat(sl.g)||19)-10)):(parseFloat(sl.g)||19)):19;
+  var tt=getTerz(phitn),xi2=shapeFactor(bp,lp,shape);
+  var q2=sbt0+gdem*hd;
+  var pgh2=0.5*xi2[0]*g2*tt[0]*bp+xi2[1]*q2*tt[1]+xi2[2]*ctn*tt[2];
+  var Ptn=pgh2/2;
+  var k0=interpK0(hd/b,l/b);
+  var sig=+(q2+k0*pgl).toFixed(2);
+  var ok2=sig<=Ptn;
+  DEM_ANS.bprime=bp;DEM_ANS.lprime=lp;DEM_ANS.pdem=sig;DEM_ANS.Ptn=+Ptn.toFixed(1);DEM_ANS.Pdem=+Pd.toFixed(1);
   var calc=document.getElementById('dem-cat-calc');
   if(calc) calc.innerHTML=
     '<div class="ftitle">Công thức thay số — tan30° = '+tan30.toFixed(4)+'</div>'+
-    '<div class="frow">b\' = '+b+' + 2×'+hd+'×tan30° = <em>'+bp+' m</em></div>'+
-    '<div class="frow">l\' = '+l+' + 2×'+hd+'×tan30° = <em>'+lp+' m</em></div>'+
-    '<div class="frow">p<sub>đáy đệm</sub> = '+N0tc+'/('+bp+'×'+lp+') + '+gdem+'×'+hd+' + '+gtb+'×'+hm+' = <em>'+p_dem+' kPa</em></div>';
-  // Update chip answers
+    '<div class="frow">b\' = '+b+' + 2×'+hd+'×tan30° = <em>'+bp+' m</em> &nbsp;·&nbsp; l\' = '+l+' + 2×'+hd+'×tan30° = <em>'+lp+' m</em></div>'+
+    '<div class="frow">σ<sub>bt0</sub> = <em>'+sbt0.toFixed(2)+' kPa</em> &nbsp;·&nbsp; p<sub>gl</sub> = '+ptx.toFixed(2)+' − '+sbt0.toFixed(2)+' = <em>'+pgl.toFixed(2)+' kPa</em></div>'+
+    '<div class="frow">q\' = '+sbt0.toFixed(2)+' + '+gdem+'×'+hd+' = <em>'+q2.toFixed(2)+' kPa</em> &nbsp;·&nbsp; k₀(h<sub>đ</sub>/b='+(hd/b).toFixed(3)+'; l/b='+(l/b).toFixed(2)+') = <em>'+k0.toFixed(3)+'</em></div>'+
+    '<div class="frow">σ<sub>đáy đệm</sub> = '+q2.toFixed(2)+' + '+k0.toFixed(3)+'×'+pgl.toFixed(2)+' = <em>'+sig+' kPa</em></div>';
+  var box=document.getElementById('dem-cat-result');
+  if(box) box.innerHTML=
+    '<div class="'+(ok1?'succ-box':'err-box')+'" style="margin-bottom:6px"><b>① SCT đệm cát (φ='+phid+'°, γ='+gdem+'):</b> [P]<sub>đệm</sub> = '+Pd.toFixed(1)+' kPa — p<sub>tx</sub> = '+ptx.toFixed(1)+' '+(ptx<=Pd?'≤':'>')+' [P]; p<sub>max</sub> = '+pmax.toFixed(1)+' '+(pmax<=1.2*Pd?'≤':'>')+' 1,2[P]; p<sub>min</sub> = '+pmin.toFixed(1)+' '+(pmin>=0?'≥':'<')+' 0 → '+(ok1?'✓ đạt':'✗ không đạt')+'</div>'+
+    '<div class="'+(ok2?'succ-box':'err-box')+'"><b>② Đáy đệm (lớp "'+(sl&&sl.name||'?')+'", φ='+phitn+'°, c='+ctn+'):</b> [P]<sub>TN</sub> = '+Ptn.toFixed(1)+' kPa — σ<sub>đáy đệm</sub> = '+sig+' '+(ok2?'≤':'>')+' [P] → '+(ok2?'✓ đạt':'✗ không đạt')+'</div>';
   var bpInp=document.getElementById('b-prime');
   if(bpInp&&bpInp.value) chkFill('b-prime',bp,0.05);
   var lpInp=document.getElementById('l-prime');
   if(lpInp&&lpInp.value) chkFill('l-prime',lp,0.05);
   var pdInp=document.getElementById('p-dem');
-  if(pdInp&&pdInp.value) chkFill('p-dem',p_dem,1);
+  if(pdInp&&pdInp.value) chkFill('p-dem',sig,1);
+  chkDemCat();
 }
 function chkDemCat(){
   var pdem=parseFloat(document.getElementById('p-dem').value)||DEM_ANS.pdem;
   var Ptn=parseFloat(document.getElementById('P-dem-tn').value)||0;
+  var chip=document.getElementById('chip-P-dem');
+  if(chip&&Ptn&&DEM_ANS.Ptn){var okP=Math.abs(Ptn-DEM_ANS.Ptn)<=Math.max(5,0.03*DEM_ANS.Ptn);chip.className='chip '+(okP?'ok':'no');chip.textContent=okP?'✓':'✗';}
   if(!Ptn||!pdem) return;
   var ok=pdem<=Ptn;
   var v=document.getElementById('dem-cat-verdict');
   if(v) v.innerHTML=ok?
-    '<div class="succ-box"><b>✓ Đệm cát hợp lý:</b> p<sub>đáy</sub>='+pdem+'kPa ≤ [P]<sub>TN</sub>='+Ptn+'kPa. Lớp đất thiên nhiên đủ sức chịu tải.</div>':
-    '<div class="err-box"><b>✗ Đệm cát chưa đủ:</b> p<sub>đáy</sub>='+pdem+'kPa > [P]<sub>TN</sub>='+Ptn+'kPa. Cần tăng h<sub>đ</sub> hoặc tăng kích thước móng hoặc xét phương án cọc.</div>';
+    '<div class="succ-box"><b>✓ Đệm cát hợp lý:</b> σ<sub>đáy đệm</sub>='+pdem+'kPa ≤ [P]<sub>TN</sub>='+Ptn+'kPa. Lớp đất thiên nhiên đủ sức chịu tải.</div>':
+    '<div class="err-box"><b>✗ Đệm cát chưa đủ:</b> σ<sub>đáy đệm</sub>='+pdem+'kPa > [P]<sub>TN</sub>='+Ptn+'kPa. Cần tăng h<sub>đ</sub> hoặc tăng kích thước móng hoặc xét phương án cọc.</div>';
   ANS['dem-ok']=ok; updateProg();
 }
 
@@ -1555,7 +1595,7 @@ window.onload=function(){
     if(d.soils){
       // Chọn lớp chịu tải đúng theo lop_dat từ module01
       var lopIdx=Math.max(0,(d.lop_dat||2)-1); // 0-indexed: lop_dat=2 → idx=1
-      M02_SOILS=d.soils; M02_LOP_IDX=lopIdx; // expose globally for buildLunLayers
+      M02_SOILS=d.soils; M02_LOP_IDX=lopIdx; M02_DEM=(d.pa_chon==2); // expose globally for buildLunLayers
       var bearing=d.soils[lopIdx]||d.soils[1]||d.soils[0];
       var aboveIdx=lopIdx>0?lopIdx-1:-1;
       var aboveLay=aboveIdx>=0?d.soils[aboveIdx]:null;
