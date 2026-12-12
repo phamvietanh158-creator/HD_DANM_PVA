@@ -342,7 +342,7 @@ input[readonly]{background:var(--Plt);color:var(--Pdk);font-weight:700;font-fami
         </div>
         <div class="fml-box" style="margin-top:8px">
           <div class="ftitle">Sức chịu tải Terzaghi [P] = p<sub>gh</sub>/Fs — Công thức 1-5, 1-6 (Fs=2.0)</div>
-          <div class="frow"><em>p<sub>gh</sub></em> = ξ₁·γ₁·N<sub>γ</sub>·b + ξ₂·q·N<sub>q</sub> + ξ₃·c·N<sub>c</sub></div>
+          <div class="frow"><em>p<sub>gh</sub></em> = 0,5·ξ₁·γ₁·N<sub>γ</sub>·b + ξ₂·q·N<sub>q</sub> + ξ₃·c·N<sub>c</sub></div>
           <div class="frow"><em>q</em> = γ̄<sub>tb</sub>·h<sub>m</sub> (tổng áp lực bản thân tại mức đáy móng)</div>
           <div style="font-size:.75rem;color:var(--muted);margin-top:4px">
             ξ₁, ξ₂, ξ₃: hệ số hình dạng móng &nbsp;·&nbsp; N<sub>γ</sub>, N<sub>q</sub>, N<sub>c</sub>: tra theo φ từ Bảng Terzaghi &nbsp;·&nbsp; Fs = 2.0 (thống nhất cho toàn đồ án)
@@ -720,7 +720,7 @@ input[readonly]{background:var(--Plt);color:var(--Pdk);font-weight:700;font-fami
         </div>
         <div class="fml-box">
           <div class="ftitle">Sức chịu tải Terzaghi tại đáy đệm cát — tra bảng N theo φ<sub>TN</sub></div>
-          <div class="frow">p<sub>gh</sub> = ξ₁·γ<sub>TN</sub>·N<sub>γ</sub>·b' + ξ₂·q'·N<sub>q</sub> + ξ₃·c<sub>TN</sub>·N<sub>c</sub></div>
+          <div class="frow">p<sub>gh</sub> = 0,5·ξ₁·γ<sub>TN</sub>·N<sub>γ</sub>·b' + ξ₂·q'·N<sub>q</sub> + ξ₃·c<sub>TN</sub>·N<sub>c</sub></div>
           <div class="frow">q' = γ̄·(h<sub>m</sub> + h<sub>đ</sub>) &nbsp;·&nbsp; [P]<sub>TN</sub> = p<sub>gh</sub>/2.0</div>
         </div>
         <div class="earth-box"><i class="ti ti-pencil" style="font-size:12px;vertical-align:-2px"></i>
@@ -810,20 +810,9 @@ input[readonly]{background:var(--Plt);color:var(--Pdk);font-weight:700;font-fami
 // SIZES/RESULTS = các cặp b×l thử và kết quả kiểm tra
 // Dữ liệu vào/ra qua localStorage key 'nmong_p1'
 // =====================================================
-var TERZ={
-  0:[0.00,1.00,5.70],5:[0.14,1.64,7.34],10:[0.56,2.69,9.61],
-  11:[0.69,2.98,10.16],12:[0.85,3.29,10.76],13:[1.04,3.63,11.41],
-  14:[1.26,4.02,12.11],15:[1.52,4.45,12.90],16:[1.82,4.92,13.68],
-  17:[2.18,5.45,14.60],18:[2.59,6.04,15.12],19:[3.07,6.70,16.56],
-  20:[3.64,7.44,17.70],21:[4.31,8.26,18.92],22:[5.09,9.19,20.27],
-  23:[6.00,10.23,21.75],24:[7.08,11.40,23.36],25:[8.34,12.72,25.13],
-  26:[9.84,14.21,27.09],27:[11.60,16.90,29.24],28:[13.70,17.81,31.61],
-  29:[16.18,19.98,34.24],30:[19.13,22.46,37.16],31:[22.65,25.28,40.41],
-  32:[26.87,28.52,44.04],33:[31.94,32.23,48.09],34:[38.04,36.50,52.64],
-  35:[45.41,41.44,57.75],36:[54.36,47.16,63.53],37:[65.72,53.80,70.01],
-  38:[78.61,61.55,77.50],39:[95.03,70.61,85.97],40:[116.31,81.27,95.66],
-  41:[140.51,93.85,106.81],42:[171.99,108.75,119.67],43:[211.56,126.50,134.58],
-  44:[261.60,147.74,161.95],45:[325.34,173.28,172.28]
+var TERZ={ // Bảng Terzaghi dùng trong file tính của bộ môn (MN_FILE TINH.xlsm, BTra_VA): [Nγ, Nq, Nc], dùng với pgh = 0,5·ξ1·γ·Nγ·b + ξ2·q·Nq + ξ3·c·Nc
+  0:[0,1,5.7],5:[0.5,1.6,7.3],10:[1.2,2.7,9.6],15:[2.5,4.4,12.9],20:[5,7.4,17.7],
+  25:[9.7,12.7,25.1],30:[19.7,22.5,37.2],35:[42.4,41.4,57.8],40:[100.4,81.3,95.7]
 };
 
 // k0 table: rows = z/b from 0 to 4, cols = l/b [1.0,1.2,1.4,1.6,1.8,2.0,3.0,inf]
@@ -946,14 +935,14 @@ function buildK0Table(){
 
 // ═══ NỘI SUY TERZAGHI [Nγ,Nq,Nc] theo φ (nội suy tuyến tính) ═══
 function getTerz(phi){
+  // nội suy tuyến tính giữa hai hàng bảng gần nhất (như NOISUY_VIET trong Excel); ngoài bảng lấy giá trị đầu/cuối
   var keys=Object.keys(TERZ).map(Number).sort(function(a,b){return a-b;});
-  // interpolate
-  var lo=Math.floor(phi),hi=Math.ceil(phi);
-  if(lo===hi)return TERZ[lo]||TERZ[keys[keys.length-1]];
-  var dlo=TERZ[lo],dhi=TERZ[hi];
-  if(!dlo||!dhi)return TERZ[lo]||TERZ[hi]||TERZ[keys[0]];
-  var t=phi-lo;
-  return [dlo[0]+(dhi[0]-dlo[0])*t, dlo[1]+(dhi[1]-dlo[1])*t, dlo[2]+(dhi[2]-dlo[2])*t];
+  if(!(phi>0))return TERZ[keys[0]];
+  if(phi>=keys[keys.length-1])return TERZ[keys[keys.length-1]];
+  var lo=keys[0],hi=keys[1];
+  for(var k=0;k<keys.length-1;k++){if(phi>=keys[k]&&phi<=keys[k+1]){lo=keys[k];hi=keys[k+1];break;}}
+  var dlo=TERZ[lo],dhi=TERZ[hi],f=(phi-lo)/(hi-lo);
+  return [dlo[0]+(dhi[0]-dlo[0])*f, dlo[1]+(dhi[1]-dlo[1])*f, dlo[2]+(dhi[2]-dlo[2])*f];
 }
 function highlightTerz(phi){
   document.querySelectorAll('[id^="terz-"]').forEach(function(r){r.classList.remove('highlight');});
@@ -970,7 +959,7 @@ function shapeFactor(b,l,shape){
   return [1-0.2*r, 1, 1+0.2*r];
 }
 
-// ═══ SỨC CHỊU TẢI Terzaghi: pgh = ξ1·γ1·Nγ·b + ξ2·q·Nq + ξ3·c·Nc · [P]=pgh/2 ═══
+// ═══ SỨC CHỊU TẢI Terzaghi: pgh = 0,5·ξ1·γ1·Nγ·b + ξ2·q·Nq + ξ3·c·Nc · [P]=pgh/2 ═══
 function calcSCT(b,l){
   var phi=gv('phi1'),c=gv('c1'),gam1=gv('gam1'),gam0=gv('gam0');
   var hm=gv('hm'),h1=gv('h1_val'),shape=sv('shape');
@@ -982,7 +971,7 @@ function calcSCT(b,l){
   var q;
   if(h1>0){var hh=Math.min(h1,hm);q=gam0*hh+gam1*(hm-hh);} // lớp trên dày h1 (h1=hm: toàn bộ phần chôn trong lớp trên)
   else q=gam1*hm;
-  var pgh=xi[0]*gam1*Ng*b + xi[1]*q*Nq + xi[2]*c*Nc;
+  var pgh=0.5*xi[0]*gam1*Ng*b + xi[1]*q*Nq + xi[2]*c*Nc;
   var P=pgh/2.0; // Fs=2
   return {P:P,pgh:pgh,Ng:Ng,Nq:Nq,Nc:Nc,q:q,xi:xi};
 }
@@ -1090,7 +1079,7 @@ function buildPA(b,l,pD,sD,idx){
   '<div class="frow">Tra bảng: N<sub>γ</sub> = <em>'+sD.Ng.toFixed(2)+'</em> · N<sub>q</sub> = <em>'+sD.Nq.toFixed(2)+'</em> · N<sub>c</sub> = <em>'+sD.Nc.toFixed(2)+'</em></div>'+
   '<div class="frow">ξ₁ = '+(1-0.2*b/l).toFixed(3)+' · ξ₂ = 1 · ξ₃ = '+(1+0.2*b/l).toFixed(3)+'</div>'+
   '<div class="frow">q = '+(gv('h1_val')>0?gv('gam0')+'×'+Math.min(gv('h1_val'),gv('hm'))+'+'+gv('gam1')+'×'+(gv('hm')-Math.min(gv('h1_val'),gv('hm'))).toFixed(2):gv('gam1')+'×'+gv('hm'))+' = '+sD.q.toFixed(2)+' kPa</div>'+
-  '<div class="frow">p<sub>gh</sub> = ξ₁·γ₁·N<sub>γ</sub>·b + ξ₂·q·N<sub>q</sub> + ξ₃·c·N<sub>c</sub> = '+sD.pgh.toFixed(2)+' kPa</div>'+
+  '<div class="frow">p<sub>gh</sub> = 0,5·ξ₁·γ₁·N<sub>γ</sub>·b + ξ₂·q·N<sub>q</sub> + ξ₃·c·N<sub>c</sub> = '+sD.pgh.toFixed(2)+' kPa</div>'+
   '<div class="frow">[P] = p<sub>gh</sub>/Fs = '+sD.pgh.toFixed(2)+'/2 = <em>'+sD.P.toFixed(2)+' kPa</em></div>'+
   '</div>'+
   '<div class="ans-row"><span class="ans-label">📌 Điền [P] sức chịu tải cho phép (Fs=2)</span>'+

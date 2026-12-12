@@ -868,6 +868,57 @@ var NM=(function(){
     },true);
   }
 
+  /* ── IN / XUẤT PDF làm minh chứng: tiêu đề (họ tên, MSSV, đề, thời gian, tiến độ, số ô đã điền, đúng/sai),
+        mở rộng mọi mục đang thu gọn, ẩn nút bấm; dùng hộp thoại in của trình duyệt → chọn "Lưu dưới dạng PDF". ── */
+  function printEvidence(){
+    var sv=rd('nmong_sv'),de=rd(K.p1).de_so||'—';
+    var title=(document.querySelector('h1')||{}).textContent||document.title;
+    var ins=[].slice.call(document.querySelectorAll('input[id],select[id],textarea[id]')).filter(function(el){
+      return !/^nm-/.test(el.id)&&!el.readOnly&&!{hidden:1,button:1,submit:1,checkbox:1,radio:1,file:1}[el.type];
+    });
+    var seen={};ins=ins.filter(function(el){if(seen[el.id])return false;seen[el.id]=1;return true;});
+    var filled=ins.filter(function(el){return el.value!=='';}).length;
+    var ok=document.querySelectorAll('.chip.ok,.ci.ok,.ans-inp.ok,input.ok').length;
+    var no=document.querySelectorAll('.chip.no,.ci.no,.ans-inp.no,input.no').length;
+    var prog=(document.getElementById('prog-text')||{}).textContent||'';
+    var now=new Date().toLocaleString('vi-VN');
+    var hdr=document.createElement('div');hdr.id='nm-print-hdr';
+    hdr.innerHTML='<div class="nm-ph-t">MINH CHỨNG LÀM ĐỒ ÁN NỀN MÓNG</div>'+
+      '<div class="nm-ph-r"><b>Module:</b> '+String(title).replace(/\s+/g,' ').trim()+'</div>'+
+      '<div class="nm-ph-r"><b>Họ và tên:</b> '+(sv.ten||'................................')+' &nbsp;&nbsp; <b>MSSV:</b> '+(sv.mssv||'..............')+' &nbsp;&nbsp; <b>Đề số:</b> '+de+'</div>'+
+      '<div class="nm-ph-r"><b>Thời điểm in:</b> '+now+' &nbsp;&nbsp; <b>Ô đã điền:</b> '+filled+'/'+ins.length+
+        (prog?(' &nbsp;&nbsp; <b>Tiến độ:</b> '+prog.trim()):'')+' &nbsp;&nbsp; <b>Đúng:</b> '+ok+' · <b>Chưa đúng:</b> '+no+'</div>';
+    document.body.insertBefore(hdr,document.body.firstChild.nextSibling||document.body.firstChild);
+    var opened=[].slice.call(document.querySelectorAll('.step-body.hide,.card-body.hide'));
+    opened.forEach(function(e){e.classList.remove('hide');e.setAttribute('data-nm-hid','1');});
+    var oldTitle=document.title;
+    document.title=['DoAn_NenMong',sv.mssv||'',(location.pathname.split('/').pop()||'').replace(/\.html$/,''),'de'+de].filter(Boolean).join('_');
+    function restore(){
+      window.removeEventListener('afterprint',restore);
+      if(hdr.parentNode)hdr.parentNode.removeChild(hdr);
+      opened.forEach(function(e){e.classList.add('hide');e.removeAttribute('data-nm-hid');});
+      document.title=oldTitle;
+    }
+    window.addEventListener('afterprint',restore);
+    setTimeout(function(){window.print();},100);
+  }
+  (function printCss(){
+    var s=document.createElement('style');
+    s.textContent='#nm-print-hdr{display:none}'+
+      '@media print{'+
+      '#nm-debar,button,.btn,.toast,#toast{display:none!important}'+
+      '#nm-print-hdr{display:block!important;border:2px solid #263238;padding:8px 12px;margin:0 0 10px;font:13px/1.5 system-ui,Segoe UI,sans-serif;color:#000;background:#fff!important}'+
+      '#nm-print-hdr .nm-ph-t{font-weight:800;font-size:15px;margin-bottom:4px}'+
+      '*{-webkit-print-color-adjust:exact;print-color-adjust:exact;box-shadow:none!important}'+
+      'body{background:#fff!important}'+
+      '[data-nm-hid]{display:block!important}'+
+      'input,select,textarea{border:1px solid #444!important}'+
+      '.card,.step,table,.size-analysis{break-inside:auto}'+
+      'tr,.chip{break-inside:avoid}'+
+      '}';
+    (document.head||document.documentElement).appendChild(s);
+  })();
+
   /* ── thanh “Đề số …” dán đầu trang các module: đổi đề ở bất kỳ module nào. ── */
   function deBar(opts){
     opts=opts||{};
@@ -876,15 +927,21 @@ var NM=(function(){
     var bar=document.createElement('div');bar.id='nm-debar';
     bar.style.cssText='position:sticky;top:0;z-index:9998;display:flex;gap:10px;align-items:center;flex-wrap:wrap;'+
       'padding:6px 14px;background:#263238;color:#ECEFF1;font:600 .8rem/1.2 system-ui,Segoe UI,sans-serif;box-shadow:0 1px 4px rgba(0,0,0,.25)';
-    bar.innerHTML='<span>Đề số</span>'+
+    var sv0=rd('nmong_sv');
+    var ist='width:130px;padding:3px 6px;border-radius:5px;border:1px solid #607D8B;background:#fff;color:#111;font:inherit';
+    bar.innerHTML=(opts.noDe?'':('<span>Đề số</span>'+
       '<input id="nm-de" type="number" min="1" max="210" value="'+cur+'" placeholder="1–210" '+
         'style="width:78px;padding:3px 6px;border-radius:5px;border:1px solid #607D8B;background:#fff;color:#111;font:inherit">'+
-      '<button id="nm-de-go" type="button" style="padding:3px 12px;border:0;border-radius:5px;background:#26A69A;color:#fff;font:inherit;cursor:pointer">Tải số liệu đề</button>'+
-      '<span id="nm-de-st" style="font-weight:500;opacity:.9"></span>';
+      '<button id="nm-de-go" type="button" style="padding:3px 12px;border:0;border-radius:5px;background:#26A69A;color:#fff;font:inherit;cursor:pointer">Tải số liệu đề</button>'))+
+      '<span id="nm-de-st" style="font-weight:500;opacity:.9">'+(opts.noDe&&cur?('Đề '+cur):'')+'</span>'+
+      '<span style="flex:1"></span>'+
+      '<input id="nm-sv-ten" type="text" placeholder="Họ và tên" value="'+(sv0.ten||'').replace(/"/g,'&quot;')+'" style="'+ist+'">'+
+      '<input id="nm-sv-mssv" type="text" placeholder="MSSV" value="'+(sv0.mssv||'').replace(/"/g,'&quot;')+'" style="width:100px;'+ist.split(';').slice(1).join(';')+'">'+
+      '<button id="nm-print" type="button" title="In hoặc lưu PDF làm minh chứng đã làm bài" style="padding:3px 12px;border:0;border-radius:5px;background:#FF8F00;color:#fff;font:inherit;cursor:pointer">In / Xuất PDF</button>';
     document.body.insertBefore(bar,document.body.firstChild);
     var st=document.getElementById('nm-de-st');
     var d1=rd(K.p1);
-    st.textContent=cur?('Đang dùng đề '+cur+(d1.N0tc?' · N₀tc = '+d1.N0tc+' kN':'')+' — số liệu tự điền ở mọi module.'):'Chưa chọn đề — nhập số đề để tự điền số liệu mọi module.';
+    if(!opts.noDe)st.textContent=cur?('Đang dùng đề '+cur+(d1.N0tc?' · N₀tc = '+d1.N0tc+' kN':'')+' — số liệu tự điền ở mọi module.'):'Chưa chọn đề — nhập số đề để tự điền số liệu mọi module.';
     function go(){
       var n=parseInt(document.getElementById('nm-de').value);
       var r0=rd(K.p1);
@@ -895,9 +952,15 @@ var NM=(function(){
       if(opts.onApply)opts.onApply(r);
       setTimeout(function(){location.reload();},350);
     }
-    document.getElementById('nm-de-go').addEventListener('click',go);
-    document.getElementById('nm-de').addEventListener('keydown',function(e){if(e.key==='Enter')go();});
+    if(!opts.noDe){
+      document.getElementById('nm-de-go').addEventListener('click',go);
+      document.getElementById('nm-de').addEventListener('keydown',function(e){if(e.key==='Enter')go();});
+    }
+    function saveSV(){wr('nmong_sv',{ten:document.getElementById('nm-sv-ten').value.trim(),mssv:document.getElementById('nm-sv-mssv').value.trim()});}
+    document.getElementById('nm-sv-ten').addEventListener('input',saveSV);
+    document.getElementById('nm-sv-mssv').addEventListener('input',saveSV);
+    document.getElementById('nm-print').addEventListener('click',function(){saveSV();printEvidence();});
   }
 
-  return {K:K,rd:rd,wr:wr,patch:patch,num:num,soil:soil,applyDe:applyDe,fill:fill,autoSave:autoSave,autoRun:autoRun,persistUI:persistUI,commaFix:commaFix,deBar:deBar,LOAD_KEYS:LOAD_KEYS};
+  return {K:K,rd:rd,wr:wr,patch:patch,num:num,soil:soil,applyDe:applyDe,fill:fill,autoSave:autoSave,autoRun:autoRun,persistUI:persistUI,commaFix:commaFix,deBar:deBar,printEvidence:printEvidence,LOAD_KEYS:LOAD_KEYS};
 })();
