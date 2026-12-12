@@ -427,7 +427,7 @@ input[readonly]{background:var(--Plt);color:var(--Pdk);font-weight:700;font-fami
           </div>
           <div style="overflow-x:auto">
             <table class="tbl" id="k0-lop2-table">
-              <thead><tr><th>z/b</th><th>l/b=1.0</th><th>l/b=1.2</th><th>l/b=1.4</th><th>l/b=1.6</th><th>l/b=1.8</th><th>l/b=2.0</th><th>l/b=3.0</th><th>l/b=∞</th></tr></thead>
+              <thead><tr><th>z/b</th><th>l/b=1.0</th><th>l/b=1.2</th><th>l/b=1.4</th><th>l/b=1.6</th><th>l/b=1.8</th><th>l/b=2.0</th><th>l/b=3.0</th><th>l/b=10</th></tr></thead>
               <tbody id="k0-lop2-body"></tbody>
             </table>
           </div>
@@ -524,7 +524,7 @@ input[readonly]{background:var(--Plt);color:var(--Pdk);font-weight:700;font-fami
           </div>
           <div style="overflow-x:auto">
           <table class="tbl" id="k0-table">
-            <thead><tr><th>z/b</th><th>l/b=1.0</th><th>l/b=1.2</th><th>l/b=1.4</th><th>l/b=1.6</th><th>l/b=1.8</th><th>l/b=2.0</th><th>l/b=3.0</th><th>l/b=∞</th></tr></thead>
+            <thead><tr><th>z/b</th><th>l/b=1.0</th><th>l/b=1.2</th><th>l/b=1.4</th><th>l/b=1.6</th><th>l/b=1.8</th><th>l/b=2.0</th><th>l/b=3.0</th><th>l/b=10</th></tr></thead>
             <tbody id="k0-body"></tbody>
           </table>
           </div>
@@ -551,6 +551,7 @@ input[readonly]{background:var(--Plt);color:var(--Pdk);font-weight:700;font-fami
         <div style="margin-top:10px;display:flex;gap:8px">
           <div class="fg" style="max-width:180px"><div class="fl">Kích thước b đã chọn</div><div class="fi"><input type="number" id="b-lun" placeholder="?" oninput="calcLun()"><span class="ut">m</span></div></div>
           <div class="fg" style="max-width:180px"><div class="fl">Kích thước l đã chọn</div><div class="fi"><input type="number" id="l-lun" placeholder="?" oninput="calcLun()"><span class="ut">m</span></div></div>
+          <div class="fg" style="max-width:230px"><div class="fl">Chiều dày phân tố h<sub>i</sub> dùng để chia (bỏ trống = b/4)</div><div class="fi"><input type="number" id="hi-use" step="0.05" placeholder="b/4"><span class="ut">m</span></div></div>
         </div>
       </div>
     </div>
@@ -564,23 +565,23 @@ input[readonly]{background:var(--Plt);color:var(--Pdk);font-weight:700;font-fami
       </div>
       <div class="step-body">
         <div class="earth-box"><i class="ti ti-pencil" style="font-size:13px;vertical-align:-2px"></i>
-          <b>Cách làm:</b> chia lớp phân tố h<sub>i</sub> = b/4, tính σ<sub>bt</sub> và σ<sub>gl</sub> tại giữa mỗi lớp, điền vào bảng. Hệ thống kiểm tra tự động. <b>Điểm tắt lún:</b> khi σ<sub>bt</sub> ≥ 10·σ<sub>gl</sub>.
+          <b>Cách làm (theo file tính của bộ môn):</b> chia từng lớp đất dưới đáy móng thành phân tố h<sub>i</sub> ≤ b/4. z và k₀ lấy tại <b>đáy</b> phân tố; σ<sub>bt</sub> lấy tại <b>giữa</b> phân tố (γ' = γ − 10 dưới MNN); σ<sub>gl</sub> = k₀·p<sub>gl</sub>. <b>Đất dính</b>: tra đường cong e–p được e₁ (ứng σ<sub>bt</sub>), e₂ (ứng σ<sub>bt</sub>+σ<sub>gl</sub>), S<sub>i</sub> = (e₁ − e₂)/(1 + e₁)·h<sub>i</sub>. <b>Đất rời</b>: S<sub>i</sub> = 0,8·σ<sub>gl</sub>·h<sub>i</sub>/E₀. <b>Tắt lún:</b> 10·σ<sub>gl</sub> ≤ σ<sub>bt</sub>.<div id="lun-sbt0" style="margin-top:6px;font-weight:600"></div>
         </div>
 
         <!-- INPUT: áp lực gây lún -->
         <div class="ans-row"><span class="ans-label">📌 Áp lực tiếp xúc p<sub>tx</sub> = N₀<sup>tc</sup>/F + γ̄·h<sub>m</sub></span><input class="ans-inp" id="ptx" type="number" placeholder="?" oninput="chkFill('ptx',0,0.5)"><span class="ans-unit">kPa</span><span class="chip" id="chip-ptx"></span></div>
-        <div class="ans-row"><span class="ans-label">📌 Áp lực gây lún p<sub>gl</sub> = p<sub>tx</sub> – γ̄·h<sub>m</sub></span><input class="ans-inp" id="pgl" type="number" placeholder="?" oninput="chkFill('pgl',0,0.5)"><span class="ans-unit">kPa</span><span class="chip" id="chip-pgl"></span></div>
+        <div class="ans-row"><span class="ans-label">📌 Áp lực gây lún p<sub>gl</sub> = p<sub>tx</sub> – σ<sub>bt</sub> tại đáy móng</span><input class="ans-inp" id="pgl" type="number" placeholder="?" oninput="chkFill('pgl',0,0.5)"><span class="ans-unit">kPa</span><span class="chip" id="chip-pgl"></span></div>
         <div class="ans-row"><span class="ans-label">📌 Chiều dày lớp phân tố h<sub>i</sub> = b/4</span><input class="ans-inp" id="hi_lun" type="number" placeholder="?" oninput="chkFill('hi_lun',0,0.05)"><span class="ans-unit">m</span><span class="chip" id="chip-hi"></span></div>
 
         <p style="font-size:.82rem;font-weight:600;margin:12px 0 8px;color:var(--muted)">Bảng tính lún cộng lớp:</p>
         <div style="overflow-x:auto">
         <table class="lun-tbl" id="lun-table">
           <thead><tr>
-            <th>TT</th><th>Lớp ĐC</th><th>z (m)<br>giữa lớp</th>
+            <th>TT</th><th>Lớp ĐC</th><th>z (m)<br>đáy phân tố</th>
             <th>z/b</th><th>k₀</th>
-            <th>σ<sub>bt</sub> (kPa)</th><th>σ<sub>gl</sub> (kPa)</th>
+            <th>σ<sub>bt</sub> (kPa)<br>giữa phân tố</th><th>σ<sub>gl</sub> (kPa)<br>= k₀·p<sub>gl</sub></th>
             <th>Tắt lún?</th>
-            <th>e₀<sub>i</sub></th><th>e₁<sub>i</sub></th>
+            <th>e₁<br>(ứng σ<sub>bt</sub>)</th><th>e₂<br>(ứng σ<sub>bt</sub>+σ<sub>gl</sub>)</th>
             <th>S<sub>i</sub> (mm)</th>
           </tr></thead>
           <tbody id="lun-body">
@@ -816,25 +817,39 @@ var TERZ={ // Bảng Terzaghi dùng trong file tính của bộ môn (MN_FILE TI
 };
 
 // k0 table: rows = z/b from 0 to 4, cols = l/b [1.0,1.2,1.4,1.6,1.8,2.0,3.0,inf]
-var K0_ZB=[0,0.25,0.5,0.75,1.0,1.25,1.5,1.75,2.0,2.25,2.5,2.75,3.0,3.5,4.0];
-var K0_DATA={
-  0:[1.000,1.000,1.000,1.000,1.000,1.000,1.000,1.000],
-  0.25:[0.960,0.968,0.972,0.974,0.975,0.976,0.977,0.977],
-  0.5:[0.848,0.872,0.882,0.887,0.890,0.892,0.896,0.900],
-  0.75:[0.700,0.738,0.754,0.764,0.770,0.775,0.784,0.800],
-  1.0:[0.550,0.593,0.614,0.629,0.638,0.645,0.660,0.682],
-  1.25:[0.430,0.468,0.490,0.508,0.520,0.529,0.550,0.573],
-  1.5:[0.338,0.373,0.396,0.414,0.428,0.439,0.462,0.490],
-  1.75:[0.271,0.302,0.325,0.343,0.357,0.368,0.393,0.422],
-  2.0:[0.220,0.248,0.270,0.287,0.300,0.311,0.336,0.367],
-  2.25:[0.182,0.206,0.226,0.242,0.255,0.265,0.292,0.322],
-  2.5:[0.153,0.173,0.192,0.206,0.219,0.229,0.255,0.284],
-  2.75:[0.130,0.148,0.163,0.178,0.190,0.200,0.224,0.252],
-  3.0:[0.112,0.127,0.142,0.155,0.166,0.176,0.199,0.228],
-  3.5:[0.085,0.098,0.110,0.121,0.131,0.140,0.161,0.187],
-  4.0:[0.067,0.077,0.087,0.097,0.106,0.113,0.133,0.158]
-};
-var K0_COLS=[1.0,1.2,1.4,1.6,1.8,2.0,3.0,999];
+// Bảng k₀ (ứng suất dưới TÂM móng chữ nhật tải phân bố đều) — lấy nguyên từ file tính của bộ môn (MN_FILE TINH.xlsm, BTra_VA_2, K0_PBDEU)
+var K0_FZ=[0,0.1,0.2,0.3,0.4,0.5,0.6,0.7,0.8,0.9,1,1.1,1.2,1.3,1.4,1.5,1.6,1.7,1.8,1.9,2,2.2,2.4,2.6,2.8,3,3.2,3.4,3.6,3.8,4,4.5]; // z/b
+var K0_FL=[1,1.1,1.2,1.3,1.4,1.5,1.6,1.7,1.8,1.9,2,2.2,2.4,2.6,2.8,3,3.5,4,5,6,10]; // l/b
+var K0_FM=[ // hàng theo l/b, cột theo z/b
+  [1,0.9943,0.9604,0.8916,0.7997,0.7009,0.6064,0.522,0.4492,0.3877,0.3361,0.2929,0.2568,0.2264,0.2007,0.1789,0.1603,0.1443,0.1305,0.1185,0.1081,0.0908,0.0773,0.0665,0.0578,0.0507,0.0448,0.0399,0.0357,0.0321,0.0291,0.0231],
+  [1,0.995,0.9648,0.9022,0.8169,0.7228,0.631,0.5475,0.4743,0.4117,0.3586,0.3138,0.2759,0.244,0.2168,0.1936,0.1738,0.1567,0.1419,0.129,0.1177,0.0991,0.0844,0.0727,0.0633,0.0555,0.0491,0.0437,0.0391,0.0352,0.0319,0.0254],
+  [1,0.9954,0.9678,0.9101,0.83,0.7403,0.6514,0.5692,0.4962,0.433,0.3789,0.3328,0.2937,0.2604,0.232,0.2076,0.1867,0.1685,0.1528,0.1391,0.1271,0.1071,0.0914,0.0788,0.0686,0.0603,0.0533,0.0475,0.0425,0.0383,0.0347,0.0276],
+  [1,0.9958,0.97,0.9159,0.8401,0.7543,0.6682,0.5876,0.5153,0.4519,0.3972,0.3503,0.3101,0.2757,0.2462,0.2208,0.1989,0.1799,0.1633,0.1488,0.1361,0.1149,0.0982,0.0848,0.0739,0.0649,0.0575,0.0512,0.0459,0.0414,0.0375,0.0298],
+  [1,0.996,0.9717,0.9202,0.848,0.7656,0.6821,0.6032,0.5317,0.4686,0.4136,0.3661,0.3251,0.2899,0.2595,0.2332,0.2105,0.1907,0.1734,0.1582,0.1448,0.1225,0.1048,0.0906,0.079,0.0695,0.0616,0.0549,0.0492,0.0444,0.0402,0.032],
+  [1,0.9962,0.9728,0.9236,0.8541,0.7746,0.6935,0.6164,0.546,0.4833,0.4283,0.3804,0.339,0.303,0.2719,0.2449,0.2214,0.2009,0.183,0.1671,0.1532,0.1299,0.1113,0.0963,0.0841,0.074,0.0656,0.0585,0.0525,0.0474,0.0429,0.0342],
+  [1,0.9963,0.9737,0.9261,0.8589,0.7819,0.703,0.6276,0.5583,0.4962,0.4414,0.3934,0.3516,0.3152,0.2835,0.2559,0.2318,0.2107,0.1921,0.1757,0.1612,0.1369,0.1176,0.1019,0.089,0.0784,0.0696,0.0621,0.0558,0.0503,0.0456,0.0364],
+  [1,0.9964,0.9744,0.9281,0.8628,0.7878,0.7108,0.637,0.5689,0.5075,0.453,0.4051,0.3631,0.3263,0.2942,0.2661,0.2415,0.2199,0.2008,0.1839,0.169,0.1438,0.1236,0.1073,0.0939,0.0828,0.0735,0.0656,0.059,0.0532,0.0483,0.0385],
+  [1,0.9965,0.975,0.9296,0.8658,0.7926,0.7174,0.645,0.578,0.5174,0.4634,0.4156,0.3735,0.3366,0.3042,0.2757,0.2507,0.2286,0.209,0.1917,0.1764,0.1504,0.1295,0.1125,0.0986,0.087,0.0773,0.0691,0.0621,0.0561,0.0509,0.0407],
+  [1,0.9965,0.9754,0.9309,0.8683,0.7965,0.7228,0.6518,0.5859,0.5261,0.4726,0.425,0.383,0.346,0.3134,0.2846,0.2592,0.2368,0.2168,0.1992,0.1834,0.1567,0.1352,0.1176,0.1032,0.0911,0.081,0.0725,0.0652,0.0589,0.0535,0.0428],
+  [1,0.9966,0.9757,0.9318,0.8703,0.7998,0.7274,0.6576,0.5927,0.5337,0.4807,0.4335,0.3916,0.3546,0.3218,0.2929,0.2672,0.2445,0.2242,0.2062,0.1901,0.1628,0.1407,0.1226,0.1076,0.0952,0.0847,0.0758,0.0682,0.0617,0.0561,0.0449],
+  [1,0.9966,0.9762,0.9333,0.8733,0.8047,0.7344,0.6667,0.6037,0.5462,0.4943,0.4479,0.4065,0.3696,0.3368,0.3076,0.2816,0.2585,0.2378,0.2192,0.2026,0.1742,0.1511,0.132,0.1162,0.103,0.0918,0.0823,0.0742,0.0671,0.061,0.0489],
+  [1,0.9967,0.9765,0.9342,0.8753,0.8081,0.7395,0.6734,0.6119,0.5558,0.505,0.4594,0.4186,0.3821,0.3495,0.3203,0.2942,0.2708,0.2498,0.2309,0.2139,0.1847,0.1607,0.1408,0.1243,0.1104,0.0986,0.0885,0.0798,0.0724,0.0659,0.0529],
+  [1,0.9967,0.9767,0.9349,0.8767,0.8106,0.7431,0.6784,0.6182,0.5632,0.5135,0.4687,0.4285,0.3925,0.3601,0.3311,0.305,0.2815,0.2603,0.2412,0.224,0.1942,0.1695,0.149,0.1318,0.1173,0.105,0.0944,0.0853,0.0774,0.0706,0.0568],
+  [1,0.9967,0.9768,0.9354,0.8777,0.8123,0.7458,0.6821,0.6229,0.5689,0.5201,0.4762,0.4366,0.401,0.3691,0.3402,0.3143,0.2908,0.2696,0.2504,0.233,0.2028,0.1776,0.1566,0.1389,0.1239,0.1111,0.1001,0.0905,0.0823,0.0751,0.0606],
+  [1,0.9967,0.9769,0.9357,0.8784,0.8136,0.7478,0.6849,0.6266,0.5735,0.5254,0.4822,0.4432,0.4082,0.3766,0.348,0.3223,0.2989,0.2777,0.1839,0.169,0.1438,0.1236,0.1073,0.0939,0.0828,0.0735,0.0656,0.059,0.0532,0.0483,0.0385],
+  [1,0.9967,0.9771,0.9362,0.8796,0.8156,0.751,0.6894,0.6326,0.581,0.5345,0.4927,0.455,0.4211,0.3905,0.3628,0.3376,0.3147,0.2939,0.2748,0.2574,0.2267,0.2008,0.1788,0.16,0.1438,0.1298,0.1176,0.107,0.0977,0.0895,0.0728],
+  [1,0.9967,0.9772,0.9364,0.8801,0.8167,0.7527,0.6919,0.6359,0.5853,0.5398,0.499,0.4623,0.4293,0.3996,0.3726,0.3481,0.3257,0.3053,0.2866,0.2694,0.2391,0.2132,0.191,0.1718,0.1552,0.1407,0.1281,0.117,0.1071,0.0984,0.0807],
+  [1,0.9968,0.9772,0.9367,0.8806,0.8176,0.7542,0.6942,0.6391,0.5895,0.5451,0.5055,0.47,0.4382,0.4096,0.3837,0.3602,0.3388,0.3193,0.3013,0.2848,0.2554,0.2302,0.2083,0.1892,0.1724,0.1577,0.1446,0.133,0.1226,0.1133,0.0941],
+  [1,0.9968,0.9773,0.9367,0.8808,0.818,0.7548,0.6951,0.6404,0.5913,0.5474,0.5083,0.4734,0.4423,0.4143,0.3891,0.3662,0.3455,0.3265,0.3091,0.2932,0.2648,0.2403,0.2191,0.2004,0.1839,0.1693,0.1563,0.1446,0.1341,0.1246,0.1047],
+  [1,0.9968,0.9773,0.9368,0.881,0.8183,0.7553,0.6958,0.6416,0.5928,0.5495,0.511,0.4768,0.4463,0.4191,0.3947,0.3727,0.3529,0.3349,0.3184,0.3034,0.2768,0.2542,0.2345,0.2174,0.2022,0.1888,0.1767,0.1658,0.1559,0.1469,0.1276]
+];
+// Bảng hiển thị cho SV (một phần của bảng đầy đủ)
+var K0_ZB=[0,0.2,0.4,0.6,0.8,1,1.2,1.4,1.6,1.8,2,2.4,2.8,3.2,3.6,4,4.5];
+var K0_COLS=[1.0,1.2,1.4,1.6,1.8,2.0,3.0,10];
+var K0_DATA={};
+K0_ZB.forEach(function(zb){
+  K0_DATA[zb]=K0_COLS.map(function(lb){return K0_FM[K0_FL.indexOf(lb)][K0_FZ.indexOf(zb)];});
+});
 
 var ANS={};
 var SIZES=[]; // [{b,l}]
@@ -1139,7 +1154,7 @@ function buildLunLayers(){
         name:s.name||('Lớp '+(si+1)),
         type:isDinh?'dinh':'roi',
         g:s.g||s.gk||19,
-        E0:s.E0||0,
+        E0:s.E0||(s.qc?+(parseFloat(s.qc)*lunAcoef(s)).toFixed(1):0), /* E₀ = a·qc (MPa), SV sửa được */
         e0:s.e0||''
       });
     }
@@ -1164,83 +1179,131 @@ function buildLunLayers(){
   document.getElementById('lun-layers').innerHTML=html;
 }
 
-// ═══ BẢNG PHÂN TẦNG TÍNH LÚN (TTGH2): chia đất thành hi=b/4, tính σbt, σgl=k₀·pgl, Si=0.8σgl·hi/E₀ ═══
+// ═══ TÍNH LÚN THEO CÁCH FILE EXCEL BỘ MÔN (sheet "Móng M1", mục IV) ═══
+//  • p_gl = p_tx − σbt tại đáy móng (σbt = Σγ·h các lớp phía trên đáy móng)
+//  • chia từng lớp đất dưới đáy móng thành phân tố dày ≤ b/4
+//  • z và k₀ lấy tại ĐÁY phân tố; σbt lấy tại GIỮA phân tố (γ' = γ − 10 dưới MNN)
+//  • đất dính có đường cong e–p: S_i = (e₁ − e₂)/(1 + e₁)·h_i, e₁ ứng σbt, e₂ ứng σbt + σgl
+//  • đất rời / không có e–p: S_i = β·σgl·h_i/E₀, β = 0,8, E₀ = a·qc
+//  • tắt lún khi 10·σgl ≤ σbt
+var EP_P=[50,100,200,400]; // kPa — các cấp áp lực của đường cong e–p trong bảng địa chất
+function epInterp(ep,p){
+  // nội suy tuyến tính theo p; ngoài khoảng thì kéo dài đoạn đầu/cuối (như hàm NOISUY_VIET trong Excel)
+  var i=0; if(p>EP_P[1]) i=(p>EP_P[2])?2:1;
+  return ep[i]+(ep[i+1]-ep[i])*(p-EP_P[i])/(EP_P[i+1]-EP_P[i]);
+}
+function lunAcoef(s){ // hệ số a trong E₀ = a·qc (theo file Excel: á cát 4, sét 6, cát 2)
+  if(!s) return 2;
+  if(s.isDinh){var A=(parseFloat(s.WL)||0)-(parseFloat(s.WP)||0);return (A>0&&A<7)?4:6;}
+  return 2;
+}
+function lunCalc(b,l,hiUse){
+  var hm=gv('hm'),N0tc=gv('N0tc'),gtb=gv('gamma_tb'),mnn=gv('mnn')||1e9;
+  var ptx=N0tc/(b*l)+gtb*hm;
+  var soils=(typeof M02_SOILS!=='undefined'&&M02_SOILS&&M02_SOILS.length)?M02_SOILS:null;
+  var uiL=[];for(var j=0;j<6;j++){
+    var ge=document.getElementById('lg-'+j);if(!ge)break;
+    uiL.push({g:parseFloat(ge.value)||19,E0:parseFloat(document.getElementById('le0-'+j).value)||0,type:document.getElementById('ltype-'+j).value});
+  }
+  // lớp đất theo độ sâu
+  var L=[],t=0;
+  if(soils){
+    soils.forEach(function(s,i){
+      if(!s)return;
+      var top=t,bot=(parseFloat(s.h)>0)?t+parseFloat(s.h):Infinity;
+      var ui=uiL[i-(typeof M02_LOP_IDX!=='undefined'?M02_LOP_IDX:0)];
+      var g=(ui&&ui.g)||parseFloat(s.g)||19;
+      var E0=(ui&&ui.E0)||parseFloat(s.E0)||((parseFloat(s.qc)||0)*lunAcoef(s));
+      var dinh=ui?(ui.type==='dinh'):!!s.isDinh;
+      var ep=(s.ep&&s.ep.length>=4&&dinh)?s.ep:null;
+      L.push({name:s.name||('Lớp '+(i+1)),top:top,bot:bot,g:g,E0:E0,ep:ep});
+      t=bot;
+    });
+  } else {
+    L.push({name:'Lớp đặt móng',top:0,bot:Infinity,g:(uiL[0]||{}).g||19,E0:(uiL[0]||{}).E0||10,ep:null});
+  }
+  // σbt tại đáy móng
+  var sbt0=0;
+  L.forEach(function(s){
+    var a=s.top,c=Math.min(s.bot,hm);if(c<=a)return;
+    var dry=Math.max(0,Math.min(c,mnn)-a),wet=(c-a)-dry;
+    sbt0+=s.g*dry+(s.g-10)*wet;
+  });
+  var pgl=ptx-sbt0, lb=l/b, hiMax=(hiUse>0)?hiUse:b/4;
+  var rows=[],zcum=0,prevSbt=sbt0,prevE=0,prevG=0,stop=false,Stot=0;
+  for(var k=0;k<L.length&&!stop;k++){
+    var s=L[k],start=Math.max(hm,s.top);
+    if(s.bot<=start)continue;
+    var len=isFinite(s.bot)?(s.bot-start):Math.max(hiMax*12,6);
+    var n=Math.max(1,Math.ceil(len/hiMax-1e-9)),e=len/n;
+    for(var i=0;i<n&&!stop&&rows.length<60;i++){
+      zcum+=e;
+      var dBot=hm+zcum, g=(dBot<mnn)?s.g:(s.g-10);
+      var sbt=prevSbt+0.5*prevE*prevG+0.5*e*g;   // σbt tại giữa phân tố
+      var zb=zcum/b, k0=interpK0(zb,lb), sgl=k0*pgl;
+      var tat=(10*sgl<=sbt);
+      var r={layer:s.name,e:e,z:zcum,zb:zb,k0:k0,sbt:sbt,sgl:sgl,tat:tat};
+      if(s.ep){
+        r.pp=1;r.e1=epInterp(s.ep,sbt);r.e2=epInterp(s.ep,sbt+sgl);
+        r.S=(r.e1-r.e2)/(1+r.e1)*e*1000;
+      } else {
+        r.pp=2;r.E0=s.E0;
+        r.S=s.E0>0?0.8*sgl*e/(s.E0*1000)*1000:0;
+      }
+      Stot+=r.S;rows.push(r);
+      prevSbt=sbt;prevE=e;prevG=g;
+      if(tat)stop=true;
+    }
+  }
+  return {ptx:ptx,sbt0:sbt0,pgl:pgl,hi:hiMax,rows:rows,S:Stot};
+}
+
+// ═══ BẢNG PHÂN TẦNG TÍNH LÚN (TTGH2) theo cách Excel — đáp án gợi ý để chấm các ô SV điền ═══
 function buildLunTable(){
   var b=gv('b-lun'),l=gv('l-lun');
-  if(!b||!l){alert('Nhập b và l đã chọn!');return;}
-  var N0tc=gv('N0tc'),gtb=gv('gamma_tb'),hm=gv('hm');
-  var ptx=N0tc/(b*l)+gtb*hm;
-  var pgl=N0tc/(b*l); // pgl = ptx - gtb*hm = N0tc/F
-  document.getElementById('ptx').value=ptx.toFixed(2);
-  document.getElementById('pgl').value=pgl.toFixed(2);
+  if(!(b>0)||!(l>0)){alert('Nhập b và l đã chọn!');return;}
+  var R=lunCalc(b,l,gv("hi-use"));
+  document.getElementById('ptx').value=R.ptx.toFixed(2);
+  document.getElementById('pgl').value=R.pgl.toFixed(2);
   document.getElementById('hi_lun').value=(b/4).toFixed(2);
-  // set correct answers for ptx, pgl, hi
-  ANS['ptx-ans']=ptx; ANS['pgl-ans']=pgl; ANS['hi-ans']=b/4;
-
-  var lb=l/b;
-  var hi=b/4;
-  var nLayers=Math.ceil(4.0/hi)*2+2; // enough rows
+  ANS['ptx-ans']=R.ptx; ANS['pgl-ans']=R.pgl; ANS['hi-ans']=b/4; ANS['S-ans']=R.S;
+  var sb=document.getElementById('lun-sbt0');
+  if(sb)sb.textContent='σbt tại đáy móng = '+R.sbt0.toFixed(2)+' kPa → p_gl = p_tx − σbt = '+R.ptx.toFixed(2)+' − '+R.sbt0.toFixed(2)+' = '+R.pgl.toFixed(2)+' kPa';
   var html='';
-  var depths=[]; var z=hi/2;
-  for(var i=0;i<nLayers&&z<=4*b;i++){depths.push(z);z+=hi;}
-
-  // soil layers (from lun-layers inputs)
-  var soilLayers=[];
-  for(var j=0;j<5;j++){
-    var gel=document.getElementById('lg-'+j);
-    if(!gel)break;
-    soilLayers.push({g:parseFloat(gel.value)||19,e0:parseFloat(document.getElementById('le-'+j).value)||0,E0:parseFloat(document.getElementById('le0-'+j).value)||10,type:document.getElementById('ltype-'+j).value});
-  }
-
-  // precompute sigma_bt at each depth (from base of footing)
-  var gamma_above=gtb; // average above
-  for(var i=0;i<depths.length;i++){
-    var z_mid=depths[i];
-    var soil=soilLayers[0]; // simplify: use first soil layer
-    var sigma_bt=gv('gam1')*z_mid; // sigma bt from base
-    var zb=z_mid/b;
-    var k0=interpK0(zb,lb);
-    var sigma_gl=k0*pgl;
-    var tacLun=sigma_bt>=10*sigma_gl;
+  R.rows.forEach(function(r,i){
     var Sid='Si-'+i;
     ANS[Sid]=null;
-    html+='<tr id="lun-row-'+i+'"'+(tacLun?' style="background:#f5f5f5;color:#aaa"':'')+'>';
-    html+='<td>'+(i+1)+'</td>';
-    html+='<td style="font-size:.75rem;color:var(--muted)">L2</td>';
-    html+='<td class="sym">'+z_mid.toFixed(2)+'</td>';
-    html+='<td class="sym">'+zb.toFixed(2)+'</td>';
-    html+='<td class="sym">'+k0.toFixed(3)+'</td>';
-    html+='<td class="sym">'+sigma_bt.toFixed(1)+'</td>';
-    html+='<td class="sym" style="'+(tacLun?'':'font-weight:700;color:var(--Gdk)')+'">'+sigma_gl.toFixed(1)+'</td>';
-    html+='<td style="font-size:.72rem;font-weight:700;padding:2px 6px">'+(tacLun?'<span style="background:var(--Rlt);color:var(--R);padding:2px 6px;border-radius:8px">TẮT LÚN</span>':'<span style="background:var(--Glt);color:var(--Gdk);padding:2px 6px;border-radius:8px">Còn lún</span>')+'</td>';
-    var e0v=soil.e0||0;
-    html+='<td><input class="ci" type="number" value="'+(e0v?e0v.toFixed(3):'')+'" placeholder="tra e-p" id="e0-'+i+'" style="width:70px!important"></td>';
-    html+='<td><input class="ci" type="number" placeholder="tra e-p" id="e1-'+i+'" style="width:70px!important"></td>';
-    var Si_ans=!tacLun?0.8*sigma_gl*(b/4)*1000/(soil.E0*1000):0;
-    html+='<td><div style="display:flex;align-items:center;gap:4px">'+
-      '<input class="ci" id="'+Sid+'" type="number" step="0.01" placeholder="?" oninput="chkCI(\''+Sid+'\','+(Si_ans?Si_ans.toFixed(2):0)+','+(tacLun?0:0.5)+')">'+
-      '<span class="chip" id="ck-'+Sid+'"></span></div></td>';
-    html+='</tr>';
-    if(tacLun)break;
-  }
+    var tol=Math.max(0.3,0.03*Math.abs(r.S));
+    html+=`<tr id="lun-row-${i}"${r.tat?' style="background:#f5f5f5"':''}>`+
+      `<td>${i+1}</td>`+
+      `<td style="font-size:.75rem;color:var(--muted)">${r.layer}<br><b>${r.pp===1?'e–p':'E₀, β=0,8'}</b></td>`+
+      `<td class="sym">${r.z.toFixed(2)}</td><td class="sym">${r.zb.toFixed(3)}</td><td class="sym">${r.k0.toFixed(3)}</td>`+
+      `<td class="sym">${r.sbt.toFixed(1)}</td><td class="sym" style="font-weight:700;color:var(--Gdk)">${r.sgl.toFixed(1)}</td>`+
+      `<td style="font-size:.72rem;font-weight:700;padding:2px 6px">${r.tat?'<span style="background:var(--Rlt);color:var(--R);padding:2px 6px;border-radius:8px">TẮT LÚN</span>':'–'}</td>`;
+    if(r.pp===1){
+      html+=`<td><input class="ci" type="number" step="0.001" placeholder="e₁" id="e0-${i}" style="width:70px!important" oninput="chkCI('e0-${i}',${r.e1.toFixed(4)},0.004)"></td>`+
+            `<td><input class="ci" type="number" step="0.001" placeholder="e₂" id="e1-${i}" style="width:70px!important" oninput="chkCI('e1-${i}',${r.e2.toFixed(4)},0.004)"></td>`;
+      ANS['e0-'+i]=null;ANS['e1-'+i]=null;
+    } else {
+      html+=`<td colspan="2" style="text-align:center;font-size:.74rem;color:var(--muted)">E₀ = ${r.E0.toFixed(1)} MPa</td>`;
+    }
+    html+=`<td><div style="display:flex;align-items:center;gap:4px"><input class="ci" id="${Sid}" type="number" step="0.01" placeholder="?" oninput="chkCI('${Sid}',${r.S.toFixed(3)},${tol.toFixed(2)})"><span class="chip" id="ck-${Sid}"></span></div></td></tr>`;
+  });
   document.getElementById('lun-body').innerHTML=html||'<tr><td colspan="11" style="padding:10px;color:#aaa;text-align:center">Không có phân tố trong vùng nén lún</td></tr>';
 }
 
 // ═══ NỘI SUY SONG TUYẾN HỆ SỐ K₀ từ K0_DATA theo z/b (hàng) và l/b (cột) ═══
 function interpK0(zb,lb){
-  // find row
-  var rows=K0_ZB;
-  var r0=0,r1=rows.length-1;
-  for(var i=0;i<rows.length-1;i++){if(rows[i]<=zb&&rows[i+1]>=zb){r0=i;r1=i+1;break;}}
-  var t=rows[r1]>rows[r0]?(zb-rows[r0])/(rows[r1]-rows[r0]):0;
-  // find col
-  var cols=K0_COLS;
-  var c0=cols.length-2,c1=cols.length-1;
-  for(var j=0;j<cols.length-1;j++){if(cols[j]<=lb&&cols[j+1]>=lb){c0=j;c1=j+1;break;}}
-  var s=cols[c1]>cols[c0]?(lb-cols[c0])/(cols[c1]-cols[c0]):0;
-  var v00=K0_DATA[rows[r0]][c0],v01=K0_DATA[rows[r0]][c1];
-  var v10=K0_DATA[rows[r1]][c0],v11=K0_DATA[rows[r1]][c1];
-  return (v00*(1-s)+v01*s)*(1-t)+(v10*(1-s)+v11*s)*t;
+  // nội suy song tuyến trên lưới đầy đủ (như NOISUY_VIET_2CHIEU trong Excel); ngoài lưới lấy biên
+  function seg(arr,x){
+    if(x<=arr[0])return [0,0,0];
+    if(x>=arr[arr.length-1])return [arr.length-1,arr.length-1,0];
+    for(var i=0;i<arr.length-1;i++){if(x>=arr[i]&&x<=arr[i+1])return [i,i+1,(x-arr[i])/(arr[i+1]-arr[i])];}
+    return [0,0,0];
+  }
+  var a=seg(K0_FZ,zb),c=seg(K0_FL,lb);
+  var v00=K0_FM[c[0]][a[0]],v01=K0_FM[c[0]][a[1]],v10=K0_FM[c[1]][a[0]],v11=K0_FM[c[1]][a[1]];
+  return (v00*(1-a[2])+v01*a[2])*(1-c[2])+(v10*(1-a[2])+v11*a[2])*c[2];
 }
 
 // ═══ chkFill: kiểm tra ô fill (dung sai tol); chkCI: kiểm tra phân tố lún Si; chkS: S ≤ [S] ═══
@@ -1284,6 +1347,12 @@ function chkS(){
     ANS['S-ok']=false;
   }
   updateProg();
+  var chipS=document.getElementById('chip-S');
+  if(chipS&&ANS['S-ans']!==undefined){
+    var okS=Math.abs(S-ANS['S-ans'])<=Math.max(2,0.08*ANS['S-ans']);
+    chipS.className='chip '+(okS?'ok':'no');chipS.textContent=okS?'✓':'✗ đáp án ≈ '+ANS['S-ans'].toFixed(1);
+    ANS['S-val']=okS;
+  }
 }
 function calcLun(){}
 
