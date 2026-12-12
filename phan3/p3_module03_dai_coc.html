@@ -1256,6 +1256,8 @@ function saveM03(){
     d.thep_I=gv('n-I')+'Ø'+document.getElementById('d-I').value+' a='+gv('sp-I')+'mm';
     d.thep_II=gv('n-II')+'Ø'+document.getElementById('d-II').value+' a='+gv('sp-II')+'mm';
     d.B_dai=gv('B-dai');d.L_dai=gv('L-dai');
+    d.abv_dai=gv('abv')||d.abv_dai;d.P_qu=CACHE['ans_P-qu']||gv('P-qu');
+    d.Pdt_cot=gv('Pdt-cot');d.Pcdt_cot=gv('Pcdt-cot')||CACHE['ans_Pcdt-cot']||0;
     localStorage.setItem('nmong_p3',JSON.stringify(d));
     toast('✓ Đã lưu P3·M03');
   }catch(e){toast('Lỗi lưu: '+e.message);}

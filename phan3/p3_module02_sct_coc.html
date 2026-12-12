@@ -1450,6 +1450,7 @@ function saveM02(){
     d.Pmax_coc=CACHE['ans_Pmax-coc']||0;
     d.Gc=CACHE['ans_Gc']||0;
     d.h_dai=gv('h-dai-sd')||0;
+    d.a_coc=gv('aD-val')||0;d.Pn_sd=CACHE['ans_Pn-check']||0; // a (m) và P_max+G_c (kN) cho tổng hợp M04
     localStorage.setItem('nmong_p3',JSON.stringify(d));
     toast('✓ Đã lưu P3·M02');
   }catch(e){toast('Lỗi lưu: '+e.message);}

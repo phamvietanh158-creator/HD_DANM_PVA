@@ -586,7 +586,7 @@ window.onload=function(){
     if(d.hm)document.getElementById('r-hm').value=d.hm;
     if(d.h_dai)document.getElementById('r-h-dai').value=d.h_dai;
     if(d.coc_loai)document.getElementById('r-loai-coc').value=d.coc_loai;
-    if(d.coc_bt&&d.coc_thep)document.getElementById('r-vl-coc').value=(d.coc_bt||'')+(d.coc_thep?' / '+d.coc_thep:'');
+    if(d.coc_bt&&d.coc_thep)document.getElementById('r-vl-coc').value=(d.coc_bt||'').replace('_','.')+(d.coc_thep?' / '+d.coc_thep:'');
     if(d.dai_bt&&d.dai_thep)document.getElementById('r-vl-dai').value=(d.dai_bt||'')+(d.dai_thep?' / '+d.dai_thep:'');
     // Đài
     if(d.B_dai&&d.L_dai)document.getElementById('r-BL-dai').value=d.B_dai+'x'+d.L_dai;
@@ -596,6 +596,16 @@ window.onload=function(){
     if(d.thep_II)document.getElementById('r-thep-II').value=d.thep_II;
     // Kiểm tra
     if(d.S_lun)document.getElementById('r-S').value=+(d.S_lun*10).toFixed(1);
+    // Cọc: lớp mũi, khoảng cách, kiểm tra từ M02/M03
+    if(d.pa_lop_mui&&!sv('r-lop-mui'))document.getElementById('r-lop-mui').value='Lớp '+d.pa_lop_mui;
+    if(d.a_coc&&!sv('r-a-coc')){var Dm=(parseFloat(d.coc_td)||0)/1000;document.getElementById('r-a-coc').value=d.a_coc+'m'+(Dm?' = '+(d.a_coc/Dm).toFixed(1)+'D':'');}
+    if(d.P_qu&&d.ptb_qu)document.getElementById('r-ttgh1').value='p_tb='+(+d.ptb_qu).toFixed(1)+' '+(d.ptb_qu<=d.P_qu?'≤':'>')+' [P]_qu='+(+d.P_qu).toFixed(1)+' kPa';
+    if(d.Pdt_cot&&d.Pcdt_cot)document.getElementById('r-nt-cot').value='P_ĐT='+(+d.Pdt_cot).toFixed(0)+' '+(d.Pdt_cot<=d.Pcdt_cot?'≤':'>')+' P_CĐT='+(+d.Pcdt_cot).toFixed(0)+' kN';
+    if(d.Pn_sd&&d.P_coc)document.getElementById('r-ktsd').value='P_max+G_c='+(+d.Pn_sd).toFixed(0)+' '+(d.Pn_sd<=d.P_coc?'≤':'>')+' [P]='+(+d.P_coc).toFixed(0)+' kN';
+    var bdg=function(id,ok){var e=document.getElementById(id);if(e)e.innerHTML=ok?'<span class="ok-badge ok">✓</span>':'<span class="ok-badge no">✗</span>';};
+    if(d.P_qu&&d.ptb_qu)bdg('r-ttgh1-ok',d.ptb_qu<=d.P_qu);
+    if(d.Pdt_cot&&d.Pcdt_cot)bdg('r-nt-ok',d.Pdt_cot<=d.Pcdt_cot);
+    if(d.Pn_sd&&d.P_coc)bdg('r-sd-ok',d.Pn_sd<=d.P_coc);
     // Kết luận
     if(d.m04_kl)document.getElementById('kl-p3').value=d.m04_kl;
     // Checklist counter
