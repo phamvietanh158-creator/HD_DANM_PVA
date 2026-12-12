@@ -726,8 +726,9 @@ var NM=(function(){
     var x=DB_P3[n];if(!x)return;
     var p3=reset?{}:rd(K.p3);
     var f1=function(v){return +(v/1.15).toFixed(1);};
-    p3.N0tt=x.N0tt;p3.M0tt=x.M0tt;p3.Q0tt=x.Q0tt;
-    p3.N0tc=f1(x.N0tt);p3.M0tc=f1(x.M0tt);p3.Q0tc=f1(x.Q0tt);
+    var kn=function(v){return Math.round(+v);}; // file Excel làm tròn tải (T) 1 chữ số thập phân ⇒ kN là số nguyên
+    p3.N0tt=kn(x.N0tt);p3.M0tt=kn(x.M0tt);p3.Q0tt=kn(x.Q0tt);
+    p3.N0tc=f1(p3.N0tt);p3.M0tc=f1(p3.M0tt);p3.Q0tc=f1(p3.Q0tt);
     p3.bc=x.bc;p3.lc=x.lc;
     p3.soils=x.s.map(function(q,i){
       var s=soil(q[0],q[1],q[2],i);if(!s)return null;

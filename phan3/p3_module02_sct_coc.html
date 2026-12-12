@@ -182,7 +182,8 @@ input[readonly]{background:var(--Vlt);color:var(--Vdk);font-weight:700;font-fami
     <div class="method-tabs">
       <button class="mtab on" onclick="showMethod('tb')">① Tra bảng thống kê</button>
       <button class="mtab" onclick="showMethod('spt')">② Theo SPT</button>
-      <button class="mtab" onclick="showMethod('vl')">③ Vật liệu</button>
+      <button class="mtab" onclick="showMethod('cpt')">③ Theo CPT</button>
+      <button class="mtab" onclick="showMethod('vl')">④ Vật liệu</button>
     </div>
 
     <!-- ── PP1: TRA BẢNG THỐNG KÊ ── -->
@@ -295,7 +296,7 @@ input[readonly]{background:var(--Vlt);color:var(--Vdk);font-weight:700;font-fami
             <thead><tr><th>Thành phần</th><th>Loại đất</th><th>Cọc đóng/ép K₁</th><th>Cọc khoan K₁</th><th>Cọc đóng/ép K₂</th><th>Cọc khoan K₂</th></tr></thead>
             <tbody>
               <tr><td class="L">Ma sát bên (kPa/búa)</td><td>Sét</td><td class="sym">2</td><td class="sym">1</td><td class="sym">–</td><td class="sym">–</td></tr>
-              <tr><td class="L">Ma sát bên (kPa/búa)</td><td>Cát</td><td class="sym">4</td><td class="sym">2</td><td class="sym">–</td><td class="sym">–</td></tr>
+              <tr><td class="L">Ma sát bên (kPa/búa)</td><td>Cát</td><td class="sym">2 <span style="font-size:.66rem;color:var(--muted)">(Excel bộ môn dùng 2 cho mọi đất)</span></td><td class="sym">2</td><td class="sym">–</td><td class="sym">–</td></tr>
               <tr><td class="L">Kháng mũi (kPa/búa)</td><td>Cát/Sét</td><td class="sym">–</td><td class="sym">–</td><td class="sym">400</td><td class="sym">130</td></tr>
             </tbody>
           </table>
@@ -348,6 +349,60 @@ input[readonly]{background:var(--Vlt);color:var(--Vdk);font-weight:700;font-fami
       </div>
     </div><!-- end m-spt -->
 
+    <!-- ── PP: XUYÊN TĨNH CPT ── -->
+    <div id="m-cpt" style="display:none">
+      <div class="step">
+        <div class="step-hd" onclick="togS(this)"><div class="snb">LT</div><h3>Lý thuyết — SCT theo xuyên tĩnh CPT (như sheet MCỌC của file Excel bộ môn)</h3>
+          <span class="stag" style="background:var(--Blt);color:var(--B)">Đọc trước</span><i class="ti ti-chevron-down chev"></i></div>
+        <div class="step-body">
+          <div class="fml-box">
+            <div class="frow"><em>τ<sub>i</sub></em> = min(q<sub>c,i</sub>/α<sub>i</sub> ; τ<sub>max</sub>) &nbsp;·&nbsp; P<sub>ms</sub> = u<sub>c</sub>·Σ τ<sub>i</sub>·l<sub>i</sub> &nbsp;·&nbsp; P<sub>mũi</sub> = F<sub>c</sub>·k·q<sub>c,mũi</sub></div>
+            <div class="frow"><em>[P]<sub>CPT</sub></em> = P<sub>ms</sub>/Fs₁ + P<sub>mũi</sub>/Fs₂ &nbsp;(Fs₁ = Fs₂ = 2)</div>
+          </div>
+          <table class="tbl" style="margin-top:8px">
+            <thead><tr><th class="L">Loại đất, q<sub>c</sub> (T/m² = 0,1·kPa)</th><th>α<sub>i</sub></th><th>τ<sub>max</sub> (T/m²)</th><th>k (mũi)</th></tr></thead>
+            <tbody>
+              <tr><td class="L">Sét/á sét/á cát, q<sub>c</sub> &lt; 200</td><td class="sym">30</td><td class="sym">1,5</td><td class="sym">0,5</td></tr>
+              <tr><td class="L">Sét/á sét/á cát, 200 ≤ q<sub>c</sub> ≤ 500</td><td class="sym">40</td><td class="sym">3,5</td><td class="sym">0,45</td></tr>
+              <tr><td class="L">Sét/á sét/á cát, q<sub>c</sub> &gt; 500</td><td class="sym">60</td><td class="sym">3,5</td><td class="sym">0,55</td></tr>
+              <tr><td class="L">Cát bụi/nhỏ/vừa, q<sub>c</sub> ≤ 250</td><td class="sym">60</td><td class="sym">3,5</td><td class="sym">0,5</td></tr>
+              <tr><td class="L">Cát bụi…thô, 250 ≤ q<sub>c</sub> ≤ 1000</td><td class="sym">100</td><td class="sym">8</td><td class="sym">0,5</td></tr>
+              <tr><td class="L">Cát nhỏ…sạn, q<sub>c</sub> &gt; 1000</td><td class="sym">150</td><td class="sym">12</td><td class="sym">0,4</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-hd" onclick="togS(this)"><div class="snb">A</div><h3>Bảng tính τ<sub>i</sub>·l<sub>i</sub> theo từng lớp (CPT)</h3>
+          <span class="stag" style="background:var(--Glt);color:var(--Gdk)">Tính tay · Điền</span><i class="ti ti-chevron-down chev"></i></div>
+        <div class="step-body">
+          <button class="btn btn-v btn-sm" onclick="buildCPTTable()" style="margin-bottom:10px"><i class="ti ti-refresh"></i> Tạo bảng từ địa chất &amp; q<sub>c</sub></button>
+          <div style="overflow-x:auto">
+            <table class="tbl">
+              <thead><tr><th>TT</th><th class="L">Lớp đất</th><th>q<sub>c</sub> (T/m²)</th><th>α<sub>i</sub></th><th>τ<sub>max</sub> (T/m²)</th><th>l<sub>i</sub> (m)</th><th>τ<sub>i</sub> = min(q<sub>c</sub>/α; τ<sub>max</sub>) (T/m²)</th><th>τ<sub>i</sub>·l<sub>i</sub></th></tr></thead>
+              <tbody id="cpt-body"><tr><td colspan="8" style="padding:12px;text-align:center;color:#aaa">Bấm "Tạo bảng" để sinh tự động</td></tr></tbody>
+            </table>
+          </div>
+          <div class="fml-box" style="margin-top:8px" id="cpt-hint">Bấm "Tạo bảng" để xem công thức thay số.</div>
+          <div class="ans-row">
+            <span class="ans-label">📌 P<sub>ms</sub> = u<sub>c</sub>·Σ τ<sub>i</sub>l<sub>i</sub> (10 kN/T)</span>
+            <input class="ans-inp" id="Pms-cpt" type="number" step="1" placeholder="?" oninput="chkFill('Pms-cpt',0,10)">
+            <span class="ans-unit">kN</span><span class="chip" id="ck-Pms-cpt"></span>
+          </div>
+          <div class="ans-row">
+            <span class="ans-label">📌 P<sub>mũi</sub> = F<sub>c</sub>·k·q<sub>c,mũi</sub></span>
+            <input class="ans-inp" id="Pmui-cpt" type="number" step="1" placeholder="?" oninput="chkFill('Pmui-cpt',0,10)">
+            <span class="ans-unit">kN</span><span class="chip" id="ck-Pmui-cpt"></span>
+          </div>
+          <div class="ans-row">
+            <span class="ans-label">📌 [P]<sub>CPT</sub> = (P<sub>ms</sub> + P<sub>mũi</sub>)/2</span>
+            <input class="ans-inp" id="P-cpt" type="number" step="1" placeholder="?" oninput="chkFill('P-cpt',0,5)">
+            <span class="ans-unit">kN</span><span class="chip" id="ck-P-cpt"></span>
+          </div>
+        </div>
+      </div>
+    </div><!-- end m-cpt -->
+
     <!-- ── PP3: VẬT LIỆU ── -->
     <div id="m-vl" style="display:none">
       <div class="step">
@@ -376,7 +431,7 @@ input[readonly]{background:var(--Vlt);color:var(--Vdk);font-weight:700;font-fami
           <span class="stag" style="background:var(--Glt);color:var(--Gdk)">Tính tay · Điền</span><i class="ti ti-chevron-down chev"></i></div>
         <div class="step-body">
           <div class="g4" style="margin-bottom:10px">
-            <div class="fg"><div class="fl">φ hệ số uốn dọc</div><input type="number" id="phi-vl" value="0.85" step="0.01"></div>
+            <div class="fg"><div class="fl">φ hệ số uốn dọc</div><input type="number" id="phi-vl" value="1" step="0.01"></div>
             <div class="fg"><div class="fl">R<sub>b</sub> (kPa)</div><input type="number" id="Rb-vl" readonly></div>
             <div class="fg"><div class="fl">R<sub>s</sub> (kPa)</div><input type="number" id="Rs-vl" readonly></div>
             <div class="fg"><div class="fl">F<sub>ct</sub> (cm²)</div><input type="number" id="Fct-vl" readonly></div>
@@ -418,8 +473,9 @@ input[readonly]{background:var(--Vlt);color:var(--Vdk);font-weight:700;font-fami
           <tbody>
             <tr><td class="L">① Tra bảng TB</td><td><input class="ci" id="s-Pgh-tb" type="number" placeholder="?"></td><td class="sym">1.4</td><td><input class="ci" id="s-P-tb" type="number" placeholder="?"></td><td style="font-size:.74rem;color:var(--muted)">k<sub>đ</sub>=1.4</td></tr>
             <tr><td class="L">② Theo SPT</td><td><input class="ci" id="s-Pgh-spt" type="number" placeholder="?"></td><td class="sym">2.5</td><td><input class="ci" id="s-P-spt" type="number" placeholder="?"></td><td style="font-size:.74rem;color:var(--muted)">Fs=2.5</td></tr>
-            <tr><td class="L">③ Vật liệu</td><td class="sym">–</td><td class="sym">–</td><td><input class="ci" id="s-P-vl" type="number" placeholder="?"></td><td style="font-size:.74rem;color:var(--muted)">[P]_vl</td></tr>
-            <tr style="background:var(--Glt)"><td class="L" style="font-weight:700;color:var(--Gdk)">Chọn [P]<sub>cọc</sub></td><td colspan="2" style="font-size:.74rem;color:var(--muted)">Min([P]đn, [P]vl)</td><td><input class="ci" id="P-coc-final" type="number" placeholder="?" style="border-color:var(--G);font-weight:700;font-size:.86rem"></td><td style="font-weight:700;color:var(--Gdk);font-size:.74rem">SCT thiết kế</td></tr>
+            <tr><td class="L">③ Theo CPT</td><td><input class="ci" id="s-Pgh-cpt" type="number" placeholder="?"></td><td class="sym">2</td><td><input class="ci" id="s-P-cpt" type="number" placeholder="?"></td><td style="font-size:.74rem;color:var(--muted)">Fs=2</td></tr>
+            <tr><td class="L">④ Vật liệu</td><td class="sym">–</td><td class="sym">–</td><td><input class="ci" id="s-P-vl" type="number" placeholder="?"></td><td style="font-size:.74rem;color:var(--muted)">[P]_vl</td></tr>
+            <tr style="background:var(--Glt)"><td class="L" style="font-weight:700;color:var(--Gdk)">Chọn [P]<sub>cọc</sub></td><td colspan="2" style="font-size:.74rem;color:var(--muted)">Min([P]đn, [P]vl) — làm tròn lên</td><td><input class="ci" id="P-coc-final" type="number" placeholder="?" style="border-color:var(--G);font-weight:700;font-size:.86rem"></td><td style="font-weight:700;color:var(--Gdk);font-size:.74rem">SCT thiết kế</td></tr>
           </tbody>
         </table>
         <div class="ans-row" style="margin-top:10px">
@@ -522,15 +578,15 @@ input[readonly]{background:var(--Vlt);color:var(--Vdk);font-weight:700;font-fami
     <div class="fml-box">
       <div class="ftitle">Công thức 3-11 — Lực dọc tác dụng lên cọc thứ i</div>
       <div class="frow"><em>P<sub>i</sub></em> = N/n<sub>c</sub> + M<sub>x</sub>·y<sub>i</sub>/Σy<sub>i</sub>² + M<sub>y</sub>·x<sub>i</sub>/Σx<sub>i</sub>²</div>
-      <div class="frow">N = N₀<sup>tt</sup> + G<sub>đài</sub> &nbsp;·&nbsp; M<sub>x,đài</sub> = M₀<sup>tt</sup> + Q₀<sup>tt</sup>·h<sub>m</sub></div>
+      <div class="frow">N = N₀<sup>tc</sup> + G<sub>đài</sub> (G<sub>đài</sub> = 20·B·L·h<sub>m</sub>) &nbsp;·&nbsp; M<sub>đài</sub> = M₀<sup>tc</sup> (file Excel bộ môn bỏ qua Q₀)</div>
     </div>
 
     <!-- Input số liệu -->
     <div class="sec-lbl">Số liệu tải trọng tại đáy đài</div>
     <div class="g3" style="margin-bottom:10px">
-      <div class="fg"><div class="fl">N₀<sup>tt</sup> (kN)</div><input type="number" id="N0tt-sd" placeholder="?"></div>
-      <div class="fg"><div class="fl">M₀<sup>tt</sup><sub>x</sub> tại chân cột (kN·m)</div><input type="number" id="Mx-sd" placeholder="?" oninput="calcSD()"></div>
-      <div class="fg"><div class="fl">Q₀<sup>tt</sup> (kN)</div><input type="number" id="Q0tt-sd" placeholder="?" oninput="calcSD()"></div>
+      <div class="fg"><div class="fl">N₀<sup>tc</sup> (kN) — tải tiêu chuẩn</div><input type="number" id="N0tt-sd" placeholder="?"></div>
+      <div class="fg"><div class="fl">M₀<sup>tc</sup> tại chân cột (kN·m)</div><input type="number" id="Mx-sd" placeholder="?" oninput="calcSD()"></div>
+      <div class="fg"><div class="fl">Q₀<sup>tc</sup> (kN)</div><input type="number" id="Q0tt-sd" placeholder="?" oninput="calcSD()"></div>
     </div>
     <div class="g4" style="margin-bottom:10px">
       <div class="fg"><div class="fl">B đài (m)</div><input type="number" id="B-dai-sd" placeholder="?"></div>
@@ -546,17 +602,17 @@ input[readonly]{background:var(--Vlt);color:var(--Vdk);font-weight:700;font-fami
       <div class="step-body">
         <div id="sd-load-hint" class="fml-box">Nhập số liệu để xem công thức thay số.</div>
         <div class="ans-row">
-          <span class="ans-label">📌 G<sub>đài</sub> = γ<sub>c</sub> × B × L × h<sub>đài</sub> (γ<sub>c</sub>=25 kN/m³)</span>
+          <span class="ans-label">📌 G<sub>đài</sub> = γ<sub>tb</sub> × B × L × h<sub>m</sub> (γ<sub>tb</sub>=20 kN/m³)</span>
           <input class="ans-inp" id="G-dai" type="number" step="1" placeholder="?" oninput="chkFill('G-dai',0,5)">
           <span class="ans-unit">kN</span><span class="chip" id="ck-G-dai"></span>
         </div>
         <div class="ans-row">
-          <span class="ans-label">📌 N = N₀<sup>tt</sup> + G<sub>đài</sub></span>
+          <span class="ans-label">📌 N = N₀<sup>tc</sup> + G<sub>đài</sub></span>
           <input class="ans-inp" id="N-total" type="number" step="1" placeholder="?" oninput="chkFill('N-total',0,5)">
           <span class="ans-unit">kN</span><span class="chip" id="ck-N-total"></span>
         </div>
         <div class="ans-row">
-          <span class="ans-label">📌 M<sub>x,đài</sub> = M₀<sup>tt</sup> + Q₀<sup>tt</sup>·h<sub>m</sub></span>
+          <span class="ans-label">📌 M<sub>đài</sub> = M₀<sup>tc</sup> (bỏ qua Q₀)</span>
           <input class="ans-inp" id="Mx-dai" type="number" step="0.1" placeholder="?" oninput="chkFill('Mx-dai',0,2)">
           <span class="ans-unit">kN·m</span><span class="chip" id="ck-Mx-dai"></span>
         </div>
@@ -898,8 +954,8 @@ function buildRnTable(){
 
 // ═══ METHOD TABS: chuyển giữa PP1 (ma sát bên + mũi) và PP2 (SPT — công thức Meyerhof) ═══
 function showMethod(m){
-  ['tb','spt','vl'].forEach(function(t){document.getElementById('m-'+t).style.display=t===m?'block':'none';});
-  document.querySelectorAll('.mtab').forEach(function(b,i){b.classList.toggle('on',['tb','spt','vl'][i]===m);});
+  ['tb','spt','cpt','vl'].forEach(function(t){document.getElementById('m-'+t).style.display=t===m?'block':'none';});
+  document.querySelectorAll('.mtab').forEach(function(b,i){b.classList.toggle('on',['tb','spt','cpt','vl'][i]===m);});
 }
 
 // ═══ PP1 MA SÁT BÊN: buildMSBTable tạo form nhập τi·li từng lớp; calcNCoc tính [P]=Qs+Qp ═══
@@ -908,16 +964,16 @@ function buildMSBTable(){
   if(!SOILS||SOILS.length<1){toast('Chưa có địa chất. Nhập ở P3·M01 và lưu lại.');return;}
   var html='';var rowIdx=0;var acc=0;var sumTau=0;
   SOILS.forEach(function(s,si){
-    var h=parseFloat(s.h)||0;if(!h)return;
+    var h=parseFloat(s.h)||0;if(!h){if(si===SOILS.length-1)h=1000;else return;} // lớp cuối chiều dày ∞ (h=0 trong đề)
     var zTop=acc,zBot=acc+h;acc+=h;
     if(zBot<=hm||zTop>=zmui)return;
     var pTop=Math.max(zTop,hm),pBot=Math.min(zBot,zmui);
     var li=+(pBot-pTop).toFixed(2);
     // Chia phân tố ≤ 2m
-    var nDiv=Math.ceil(li/2);
+    var nDiv=Math.ceil(li/2-1e-9);   // chia phân tố 2 m, phần dư ở cuối (như file Excel)
     for(var d=0;d<nDiv;d++){
-      var lSub=+(li/nDiv).toFixed(2);
-      var zMid=+(pTop+d*lSub+lSub/2).toFixed(2);
+      var lSub=+Math.min(2,li-d*2).toFixed(2);
+      var zMid=+(pTop+d*2+lSub/2).toFixed(2);
       var isDinh=s.phi<20||s.isDinh||s.B;
       var adj=(!isDinh&&(s.tt||'').toLowerCase().includes('chặt'))?'×1.3 (chặt)':'–';
       html+='<tr>'+
@@ -982,14 +1038,14 @@ function buildSPTTable(){
   if(!SOILS||SOILS.length<1){toast('Chưa có địa chất!');return;}
   var html='';var rowIdx=0;var acc=0;var sumSPT=0;
   SOILS.forEach(function(s,si){
-    var h=parseFloat(s.h)||0;if(!h)return;
+    var h=parseFloat(s.h)||0;if(!h){if(si===SOILS.length-1)h=1000;else return;} // lớp cuối chiều dày ∞ (h=0 trong đề)
     var zTop=acc,zBot=acc+h;acc+=h;
     if(zBot<=hm||zTop>=zmui)return;
     var pTop=Math.max(zTop,hm),pBot=Math.min(zBot,zmui);
     var li=+(pBot-pTop).toFixed(2);
     var Ni=s.spt||0;
     var isDinh=s.phi<20||s.isDinh||s.B;
-    var K1=isDinh?2:4;
+    var K1=2; // file Excel bộ môn: K₁ = 2 kPa/búa cho cọc đóng/ép, mọi loại đất
     var K1Ni_li=+(K1*Ni*li).toFixed(1);
     sumSPT+=K1Ni_li;
     html+='<tr>'+
@@ -1011,7 +1067,7 @@ function buildSPTTable(){
 function calcSumSPT(){
   var sum=0;var n=CACHE.nRowsSPT||0;
   for(var i=1;i<=n;i++){
-    var li=gv('spt-li-'+i),Ni=gv('spt-Ni-'+i),K1=gv('spt-K1-'+i)||4;
+    var li=gv('spt-li-'+i),Ni=gv('spt-Ni-'+i),K1=gv('spt-K1-'+i)||2;
     var res=+(K1*Ni*li).toFixed(1);
     var el=document.getElementById('spt-res-'+i);if(el)el.value=res;
     sum+=res;
@@ -1041,9 +1097,59 @@ function calcSPT(){
   toast('SPT: P_GH='+CACHE['ans_Pgh-spt']+'kN → [P]_SPT='+CACHE['ans_P-spt']+'kN (Fs=2.5)');
 }
 
+
+// ═══ CPT: τi = min(qc/α, τmax); Pms=uc·Στi·li; Pmũi=Fc·k·qc,mũi; [P]=Pms/2+Pmũi/2 (đúng sheet MCỌC) ═══
+function cptSoilKind(s){
+  var nm=(s.name||'').split('-')[0].trim();
+  var dinh=!!(s.isDinh||/^(Sét|Á sét|Á cát)/i.test(nm)&&!/^C\./.test(nm));
+  return {dinh:dinh,grain:nm};
+}
+function cptParams(kind,q){ // q: qc (T/m²) → {alpha, tmax(T/m²), k}
+  if(kind.dinh){
+    if(q<200)return {a:30,t:1.5,k:0.5};
+    if(q<=500)return {a:40,t:3.5,k:0.45};
+    return {a:60,t:3.5,k:0.55};
+  }
+  var g=kind.grain;
+  if(q<=250&&/C\.(bụi|nhỏ|vừa)/.test(g))return {a:60,t:3.5,k:0.5};
+  if(q<=1000)return {a:100,t:8,k:0.5};
+  return {a:150,t:12,k:0.4};
+}
+function cptCalc(){
+  var hm=gv('hm')||1.0,zmui=gv('z-mui')||16,uc=gv('uc')||1,Fc=gv('Fc')||0.0625;
+  var rows=[],acc=0,sum=0,tip=null;
+  (SOILS||[]).forEach(function(s,si){
+    var h=parseFloat(s.h);if(!(h>0)&&si<SOILS.length-1)return;
+    var zTop=acc,zBot=(h>0)?acc+h:1e9;acc=zBot;
+    if(zBot<=hm||zTop>=zmui)return;
+    var li=Math.min(zBot,zmui)-Math.max(zTop,hm);
+    var q=(parseFloat(s.qc)||0)*100,kind=cptSoilKind(s),pr=cptParams(kind,q);
+    var tau=Math.min(q/pr.a,pr.t);
+    rows.push({name:s.name||('Lớp '+(si+1)),q:q,a:pr.a,t:pr.t,k:pr.k,li:li,tau:tau,tl:tau*li});
+    sum+=tau*li;tip={q:q,k:pr.k};
+  });
+  var Pms=uc*sum*10,Pmui=tip?Fc*tip.k*tip.q*10:0;
+  return {rows:rows,sum:sum,Pms:Pms,Pmui:Pmui,P:(Pms+Pmui)/2,Pgh:Pms+Pmui,tip:tip,uc:uc,Fc:Fc};
+}
+function buildCPTTable(){
+  if(!SOILS||!SOILS.length){toast('Chưa có địa chất. Nhập ở P3·M01 và lưu lại.');return;}
+  var R=cptCalc(),html='';
+  R.rows.forEach(function(r,i){
+    html+='<tr><td class="sym">'+(i+1)+'</td><td class="L" style="font-size:.76rem">'+r.name+'</td><td class="sym">'+r.q.toFixed(0)+'</td><td class="sym">'+r.a+'</td><td class="sym">'+r.t+'</td><td class="sym">'+r.li.toFixed(2)+'</td><td class="sym">'+r.tau.toFixed(3)+'</td><td class="sym">'+r.tl.toFixed(3)+'</td></tr>';
+  });
+  document.getElementById('cpt-body').innerHTML=html||'<tr><td colspan="8" style="padding:10px;text-align:center;color:#aaa">Không có lớp đất trong phạm vi cọc</td></tr>';
+  CACHE['ans_Pms-cpt']=+R.Pms.toFixed(1);CACHE['ans_Pmui-cpt']=+R.Pmui.toFixed(1);CACHE['ans_P-cpt']=+R.P.toFixed(1);
+  var h=document.getElementById('cpt-hint');
+  if(h)h.innerHTML='<div class="ftitle">Công thức thay số</div>'+
+    '<div class="frow">P<sub>ms</sub> = '+R.uc+' × '+R.sum.toFixed(3)+' T/m × 10 = <em>'+R.Pms.toFixed(1)+' kN</em></div>'+
+    '<div class="frow">P<sub>mũi</sub> = '+R.Fc+' × '+(R.tip?R.tip.k:0)+' × '+(R.tip?R.tip.q.toFixed(0):0)+' × 10 = <em>'+R.Pmui.toFixed(1)+' kN</em></div>'+
+    '<div class="frow">[P]<sub>CPT</sub> = ('+R.Pms.toFixed(1)+' + '+R.Pmui.toFixed(1)+')/2 = <em>'+R.P.toFixed(1)+' kN</em></div>';
+  toast('CPT: P_ms='+R.Pms.toFixed(1)+' · P_mũi='+R.Pmui.toFixed(1)+' → [P]_CPT='+R.P.toFixed(1)+' kN');
+}
+
 // ═══ VẬT LIỆU CỌC: calcVL tính [P]VL=φ(Rb·Fbt+Rs·Fct) — khả năng chịu tải theo vật liệu ═══
 function calcVL(){
-  var Fc=gv('Fc')*10000,Fct=gv('Fct-vl'),Rb=gv('Rb-vl'),Rs=gv('Rs-vl'),phi=gv('phi-vl')||0.85;
+  var Fc=gv('Fc')*10000,Fct=gv('Fct-vl'),Rb=gv('Rb-vl'),Rs=gv('Rs-vl'),phi=gv('phi-vl')||1;
   if(!Fc||!Rb||!Rs){toast('Thiếu số liệu VL!');return;}
   var Fbt=+(Fc-Fct).toFixed(2);
   var Pvl=+(phi*(Fbt*Rb/10000+Fct*Rs/10000)).toFixed(0);
@@ -1230,16 +1336,16 @@ function calcSD(){
   var DcRef=gv('Dc');if(DcRef&&!gv('Dc-sd'))document.getElementById('Dc-sd').value=DcRef;
   var LcRef=gv('Lc');if(LcRef&&!gv('Lc-sd'))document.getElementById('Lc-sd').value=LcRef;
   var PcocRef=gv('P-coc-final')||gv('P-coc');if(PcocRef&&!gv('P-coc-sd'))document.getElementById('P-coc-sd').value=PcocRef;
-  var Gdai=+(25*B*L*hd).toFixed(1);
+  var Gdai=+(20*B*L*(hm||hd)).toFixed(1);
   var Ntotal=+(N0tt+Gdai).toFixed(1);
   var Mx_dai=+Mx0.toFixed(1); // bỏ qua Q (không tính Q·hm)
   CACHE['ans_G-dai']=Gdai;CACHE['ans_N-total']=Ntotal;CACHE['ans_Mx-dai']=Mx_dai;
   var h=document.getElementById('sd-load-hint');
   if(h)h.innerHTML=
     '<div class="ftitle">Tải trọng tại đáy đài</div>'+
-    '<div class="frow">G<sub>đài</sub> = 25×'+B+'×'+L+'×'+hd+' = <em>'+Gdai+' kN</em></div>'+
+    '<div class="frow">G<sub>đài</sub> = 20×'+B+'×'+L+'×'+(hm||hd)+' = <em>'+Gdai+' kN</em></div>'+
     '<div class="frow">N = '+N0tt+' + '+Gdai+' = <em>'+Ntotal+' kN</em></div>'+
-    '<div class="frow">M<sub>x,đài</sub> = M₀ᵗᵗ = <em>'+Mx_dai+' kN·m</em> (bỏ qua Q)</div>';
+    '<div class="frow">M<sub>đài</sub> = M₀ᵗᶜ = <em>'+Mx_dai+' kN·m</em> (bỏ qua Q)</div>';
   // Gc
   var Dc=gv('Dc-sd')||0.25,Lc=gv('Lc-sd');
   var Gc=+(25*Lc*Dc*Dc).toFixed(1);
@@ -1334,6 +1440,7 @@ function saveM02(){
     d.P_tb=gv('P-tb')||gv('s-P-tb')||0;
     d.P_spt=gv('P-spt')||gv('s-P-spt')||0;
     d.P_vl=gv('P-vl')||gv('s-P-vl')||0;
+    d.P_cpt=gv('P-cpt')||gv('s-P-cpt')||0;
     // P-coc: ưu tiên ô kết luận cuối (P-coc-final trong bảng KL, hoặc ô ans-inp P-coc)
     var Pcoc=gv('P-coc')||gv('P-coc-final')||gv('s-P-coc-final-row')||0;
     d.P_coc=Pcoc;
@@ -1388,9 +1495,9 @@ window.onload=function(){
       }
     }
     // Tải trọng
-    if(d.N0tt){document.getElementById('N0tt-bt').value=d.N0tt;document.getElementById('N0tt-sd').value=d.N0tt;}
-    if(d.M0tt){document.getElementById('Mx-sd').value=d.M0tt;}
-    if(d.Q0tt){document.getElementById('Q0tt-sd').value=d.Q0tt;}
+    if(d.N0tt){document.getElementById('N0tt-bt').value=d.N0tt;document.getElementById('N0tt-sd').value=d.N0tc||(d.N0tt/1.15).toFixed(1);}
+    if(d.M0tt){document.getElementById('Mx-sd').value=d.M0tc||(d.M0tt/1.15).toFixed(1);}
+    if(d.Q0tt){document.getElementById('Q0tt-sd').value=d.Q0tc||(d.Q0tt/1.15).toFixed(1);}
     if(d.hm){document.getElementById('hm-sd').value=d.hm;document.getElementById('hm-sd').dispatchEvent(new Event('input'));}
     // TC
     if(d.Lc)document.getElementById('L-tc').value=d.Lc;
@@ -1408,7 +1515,7 @@ window.onload=function(){
     else if(d.Dc||d.soils)toast('✓ Đã tải số liệu từ P3·M01');
   }catch(e){}
   // Init ANS
-  ['sum-tau','Pgh-tb','P-tb','sum-spt','Pgh-spt','P-spt','Fbt','P-vl','P-coc',
+  ['sum-tau','Pgh-tb','P-tb','sum-spt','Pgh-spt','P-spt','Pms-cpt','Pmui-cpt','P-cpt','Fbt','P-vl','P-coc',
    'nsb','G-dai','N-total','Mx-dai','Pmax-coc','Pmin-coc','Gc','Pn-check','kte-sd',
    'q-van','a-van','Mmax-van','b-cau','Mmax-cau','Mmax-tc','h0c','Fa-yc','Pep-min','Pep-max',
    'mcq-vl','mcq-kcoc','mcq-kte','mcq-tc','mcq-ep'].forEach(function(k){ANS[k]=null;});
