@@ -131,6 +131,32 @@ input[readonly]{background:var(--Vlt);color:var(--Vdk);font-weight:700;font-fami
 .coc-choice-card.c1::before{background:var(--V)}
 .coc-choice-card.c2::before{background:var(--B)}
 .coc-choice-card.c3::before{background:var(--G)}
+.soil-card{border:2px solid var(--brd);border-radius:12px;margin-bottom:18px;overflow:hidden}
+.soil-card-hd{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:2px solid var(--brd)}
+.soil-dot{width:14px;height:14px;border-radius:3px;flex-shrink:0}
+.soil-card-title{font-size:.9rem;font-weight:700;flex:1;color:var(--text)}
+.soil-card-sub{font-family:var(--mono);font-size:.72rem;color:var(--muted)}
+.soil-card-badge{font-size:.68rem;font-weight:700;padding:3px 10px;border-radius:10px;text-transform:uppercase;letter-spacing:.4px}
+.soil-card-body{padding:14px 16px}
+.lookup-table-wrap{margin:10px 0;border:1.5px solid var(--brd);border-radius:10px;overflow:hidden}
+.lookup-table-hdr{background:var(--Pdk);color:#fff;padding:8px 14px;display:flex;align-items:center;gap:8px}
+.lookup-table-hdr-left{flex:1}
+.lookup-table-title{font-size:.75rem;font-weight:700;letter-spacing:.3px}
+.lookup-table-ref{font-size:.65rem;opacity:.65;margin-top:1px;font-family:var(--mono)}
+.lookup-table-loc{font-size:.67rem;background:rgba(255,143,0,.25);color:#FFD54F;border:1px solid rgba(255,143,0,.4);padding:2px 8px;border-radius:4px;white-space:nowrap;font-weight:700}
+.lookup-how{background:#FFF8E1;border-bottom:1.5px solid var(--brd);padding:8px 14px;font-size:.78rem;color:#3a2800;line-height:1.6}
+.lookup-how-lbl{font-size:.63rem;font-weight:700;text-transform:uppercase;letter-spacing:.7px;color:#E65100;margin-bottom:3px;display:flex;align-items:center;gap:4px}
+.lookup-tbl{width:100%;border-collapse:collapse;font-size:.78rem}
+.lookup-tbl th{background:#5D4037;color:rgba(255,255,255,.88);padding:.38rem .6rem;font-size:.65rem;font-weight:700;text-align:center;letter-spacing:.4px;text-transform:uppercase;white-space:nowrap}
+.lookup-tbl th.L{text-align:left;padding-left:.75rem}
+.lookup-tbl td{padding:.32rem .55rem;border-bottom:1px solid rgba(215,204,200,.35);text-align:center;vertical-align:middle;font-family:var(--mono);font-size:.77rem}
+.lookup-tbl td.L{text-align:left;font-family:var(--sans);font-weight:600;font-size:.78rem;padding-left:.75rem}
+.lookup-tbl tr:last-child td{border-bottom:none}
+.lookup-tbl tr.hi td{background:#FFF8E1;font-weight:700;color:#BF360C}
+.lookup-tbl tr.hi td.L{color:#BF360C}
+.lookup-note{background:#EFEBE9;padding:7px 14px;font-size:.73rem;color:var(--muted);border-top:1.5px solid var(--brd);line-height:1.55}
+.ci.ok{border-color:var(--G)!important;background:var(--Glt)!important}.ci.no{border-color:var(--R)!important;background:var(--Rlt)!important}
+.tra-row{display:flex;align-items:center;gap:10px;padding:9px 12px;border:1.5px solid var(--brd);border-radius:8px;margin-bottom:8px;background:#faf8f6}
 </style>
 </head>
 <body>
@@ -149,7 +175,8 @@ input[readonly]{background:var(--Vlt);color:var(--Vdk);font-weight:700;font-fami
 
 <div class="tabs-bar"><div class="tabs-in">
   <button class="tab on" onclick="goto('s-taitruong')"><span class="tn">5.1</span> Tải trọng</button>
-  <button class="tab" onclick="goto('s-diacht')"><span class="tn">5.2</span> Địa chất</button>
+  <button class="tab" onclick="goto('s-tra')"><span class="tn">5.2a</span> Tra &amp; phân tích đất</button>
+  <button class="tab" onclick="goto('s-diacht')"><span class="tn">5.2b</span> Địa chất</button>
   <button class="tab" onclick="goto('s-phantich')"><span class="tn">5.3</span> Phân tích PA</button>
   <button class="tab" onclick="goto('s-csdat')"><span class="tn">5.4</span> Chiều sâu đài</button>
   <button class="tab" onclick="goto('s-dactrung')"><span class="tn">5.5</span> Đặc trưng cọc</button>
@@ -229,6 +256,23 @@ input[readonly]{background:var(--Vlt);color:var(--Vdk);font-weight:700;font-fami
   </div>
 </div>
 
+<!-- ══════════════════ 5.2a TRA SỐ HIỆU & PHÂN TÍCH TỪNG LỚP ══════════════════ -->
+<div class="card" id="s-tra">
+  <div class="card-hd"><i class="ti ti-search"></i>
+    <div><h2>5.2a · Tra Số Hiệu Lớp Đất &amp; Phân Tích Từng Lớp</h2>
+    <p>Địa chất móng cọc là bộ MỚI (4 lớp), không dùng chung với móng đơn · Làm từng bước như Phần 1</p></div>
+    <span class="cbadge">4 lớp</span>
+  </div>
+  <div class="card-body">
+    <div class="info-box"><i class="ti ti-bulb" style="font-size:13px;vertical-align:-2px"></i>
+      Nhập <b>số hiệu</b> và <b>chiều dày</b> từng lớp rồi bấm <b>Tra</b> (đất dính 1–72, đất rời 73–112; lớp cuối h = 0 nghĩa là ∞). Sau khi <b>Xác nhận</b>, làm lần lượt cho từng lớp: A. số liệu → B. tên đất → C. trạng thái, đất tốt/yếu → D. chỉ tiêu dẫn xuất. Số liệu xác nhận sẽ tự điền vào mục 5.2b bên dưới. Nếu đã nhập số đề (thanh trên cùng), 4 lớp tự nạp.
+    </div>
+    <div id="tra-rows"></div>
+    <button class="btn btn-v" onclick="confirm3()"><i class="ti ti-circle-check"></i> Xác nhận &amp; phân tích từng lớp</button>
+    <div id="soil-cards3" style="margin-top:14px"></div>
+  </div>
+</div>
+
 <!-- ══════════════════ 5.2 ĐỊA CHẤT ══════════════════ -->
 <div class="card" id="s-diacht">
   <div class="card-hd"><i class="ti ti-layers"></i>
@@ -238,7 +282,7 @@ input[readonly]{background:var(--Vlt);color:var(--Vdk);font-weight:700;font-fami
   </div>
   <div class="card-body">
     <div class="info-box"><i class="ti ti-bulb" style="font-size:13px;vertical-align:-2px"></i>
-      Nếu đã nhập ở Phần 1 (Móng đơn), dữ liệu địa chất sẽ tải tự động. Móng cọc thường cần <b>4 lớp</b> (lớp 4 là lớp tốt để đặt mũi cọc). Nhập đầy đủ SPT, γ, φ, c, E₀ cho mỗi lớp.
+      Địa chất móng cọc là bộ riêng (không lấy từ Phần 1). Các ô dưới đây tự điền sau khi xác nhận ở mục 5.2a, bạn vẫn sửa tay được. Móng cọc thường cần <b>4 lớp</b> (lớp 4 là lớp tốt để đặt mũi cọc). Nhập đầy đủ SPT, γ, φ, c, E₀ cho mỗi lớp.
     </div>
 
     <!-- LAYER 1 -->
@@ -687,6 +731,10 @@ function pickMCQ(grp,ci,correct){
   if(!ok){var ce=document.getElementById('mco-'+grp+'-'+correct);if(ce)ce.classList.add('ok');}
   ANS['mcq-'+grp]=ok;updateProg();
   toast(ok?'✓ Đúng!':'✗ Xem đáp án xanh');
+  if(grp.indexOf('good')===0){
+    var badge=document.getElementById('badge-good-'+parseInt(grp.replace('good','')));
+    if(badge){var g=(correct===0);badge.style.background=g?'#E8F5E9':'#FFEBEE';badge.style.color=g?'#2E7D32':'#C62828';badge.textContent=g?'Đất tốt':'Đất yếu';}
+  }
 }
 function chkFill(id,ans,tol){
   var inp=document.getElementById(id),chip=document.getElementById('ck-'+id);if(!inp)return;
@@ -710,6 +758,354 @@ function scrollNext(){
   var all=document.querySelectorAll('.ans-inp:not(.ok)');
   for(var i=0;i<all.length;i++){if(all[i].offsetParent){all[i].scrollIntoView({behavior:'smooth',block:'center'});all[i].focus();break;}}
 }
+
+/* ══ TRA SỐ HIỆU + PHÂN TÍCH TỪNG LỚP (giống P1·M01; địa chất móng cọc là bộ mới 4 lớp) ══ */
+var LC=['#A1887F','#8D6E63','#6D4C41','#4E342E'];
+var gw=9.81;
+var SOILS3=[null,null,null,null];
+var TRA_DEF=[[35,3.9],[56,3.7],[63,6],[69,0]];
+function buildTra3(){
+  var html='';
+  for(var i=0;i<4;i++){
+    var s=SOILS3[i]||{};
+    html+='<div class="tra-row" style="border-left:4px solid '+LC[i]+'">'+
+      '<div style="width:24px;height:24px;border-radius:50%;background:'+LC[i]+';color:#fff;font-size:.72rem;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0">'+(i+1)+'</div>'+
+      '<div class="fg"><div class="fl">Số hiệu</div><input type="number" id="tsh'+i+'" value="'+(s.sh||'')+'" placeholder="VD: '+TRA_DEF[i][0]+'" style="width:90px" onkeydown="if(event.key===\'Enter\')traLop3('+i+')"></div>'+
+      '<div class="fg"><div class="fl">Chiều dày h (m)</div><input type="number" id="th'+i+'" value="'+(s.h>0?s.h:'')+'" placeholder="'+(i===3?'0 (∞)':TRA_DEF[i][1])+'" step="0.1" style="width:80px"></div>'+
+      '<div class="fg" style="flex:1"><div class="fl">Tên lớp (SV điền)</div><input type="text" id="tnm'+i+'" value="'+(s.name||'').replace(/"/g,'&quot;')+'" placeholder="VD: Á sét, dẻo mềm"></div>'+
+      '<button class="btn btn-a btn-sm" type="button" onclick="traLop3('+i+')"><i class="ti ti-search" style="font-size:13px"></i> Tra</button>'+
+      (s.g?'<i class="ti ti-circle-check" style="font-size:20px;color:var(--G);flex-shrink:0"></i>':'')+'</div>';
+  }
+  document.getElementById('tra-rows').innerHTML=html;
+}
+function traLop3(i){
+  var sh=parseInt(document.getElementById('tsh'+i).value);
+  var h=parseFloat(document.getElementById('th'+i).value)||0;
+  var nm=document.getElementById('tnm'+i).value.trim();
+  if(!sh){alert('Nhập số hiệu lớp đất!');return;}
+  var s=NM.soil(sh,h,nm,i);
+  if(!s){alert('Số hiệu #'+sh+' không có trong bảng tra!\nĐất dính: 1–72 · Đất rời: 73–112');return;}
+  s.name=nm||('Lớp '+(i+1));
+  SOILS3[i]=s;buildTra3();
+  toast('✓ Lớp '+(i+1)+' #'+sh+' ('+(s.isDinh?'Đất dính':'Đất rời')+') · γ='+s.g+' · W='+s.W+'% · SPT='+s.spt);
+}
+function soilB(s){return (s.isDinh&&(parseFloat(s.WL)-parseFloat(s.WP)))?+((parseFloat(s.W)-parseFloat(s.WP))/(parseFloat(s.WL)-parseFloat(s.WP))).toFixed(2):'';}
+function confirm3(silent,keepFields){
+  for(var i=0;i<4;i++){
+    var sh=document.getElementById('tsh'+i);
+    if(sh&&sh.value&&(!SOILS3[i]||SOILS3[i].sh!==parseInt(sh.value)))traLop3(i);
+  }
+  var ok=SOILS3.filter(function(s){return s&&s.g;});
+  if(!ok.length){if(!silent)alert('Tra ít nhất 1 lớp đất!');return;}
+  // xóa ANS cũ của các card
+  Object.keys(ANS).forEach(function(k){if(/^(mcq-(loai|ten|tt|good)|q[AB]|ci-)/.test(k))delete ANS[k];});
+  var cont=document.getElementById('soil-cards3');cont.innerHTML='';
+  SOILS3.forEach(function(s,i){if(s&&s.g)cont.appendChild(buildCard(s,i));});
+  // tự điền mục 5.2b từ số liệu tra được (khi mở lại trang thì giữ nguyên ô SV đã sửa)
+  if(!keepFields)SOILS3.forEach(function(s,i){
+    if(!s||!s.g)return;var n=i+1,set=function(id,v){var e=document.getElementById('s'+n+'-'+id);if(e&&v!==''&&v!==undefined&&v!==null)e.value=v;};
+    var nmE=document.getElementById('s'+n+'-name');if(nmE)nmE.value=s.name||('Lớp '+n);
+    set('h',s.h>0?s.h:'');set('spt',s.spt);set('g',s.g);set('phi',s.phi);set('c',s.c);set('gdn',s.gdn);
+    set('E0',+(NM.coefA(s)*(parseFloat(s.qc)||0)).toFixed(2));set('qc',s.qc);
+    var B=soilB(s);var bE=document.getElementById('s'+n+'-B');if(bE)bE.value=(s.isDinh?B:(s.isGood?'Chặt':'Rời'));
+  });
+  recalcLayers();updateProg();
+  if(!silent){toast('✓ Xác nhận '+ok.length+' lớp đất. Làm lần lượt A→D cho từng lớp!');goto('soil-cards3');}
+}
+function chkQ(id,ans,tol){
+  var inp=document.getElementById(id);if(!inp)return;
+  var chip=document.getElementById(id.replace('q','ck'));
+  var v=parseFloat(inp.value);
+  if(isNaN(v)){inp.classList.remove('ok','no');if(chip){chip.className='chip';chip.textContent='';}ANS[id]=null;updateProg();return;}
+  var ok=Math.abs(v-ans)<=tol;
+  inp.classList.toggle('ok',ok);inp.classList.toggle('no',!ok);
+  if(chip){chip.className='chip '+(ok?'ok':'no');chip.textContent=ok?'✓':'✗';}
+  ANS[id]=ok;updateProg();
+}
+function chkCI(id,ans,tol){
+  var inp=document.getElementById('ci-'+id),chip=document.getElementById('ck-ci-'+id);if(!inp)return;
+  var v=parseFloat(inp.value);
+  if(isNaN(v)){inp.classList.remove('ok','no');chip.className='chip';chip.textContent='';ANS['ci-'+id]=null;updateProg();return;}
+  var ok=Math.abs(v-ans)<=tol;
+  inp.classList.toggle('ok',ok);inp.classList.toggle('no',!ok);
+  chip.className='chip '+(ok?'ok':'no');chip.textContent=ok?'✓':'✗';
+  ANS['ci-'+id]=ok;updateProg();
+}
+function mkLookupTable(title, ref, location, howto, tableHtml, note){
+  return '<div class="lookup-table-wrap">'+
+    '<div class="lookup-table-hdr">'+
+      '<div class="lookup-table-hdr-left">'+
+        '<div class="lookup-table-title"><i class="ti ti-table" style="font-size:13px;vertical-align:-2px;margin-right:5px"></i>'+title+'</div>'+
+        '<div class="lookup-table-ref">'+ref+'</div>'+
+      '</div>'+
+      '<span class="lookup-table-loc"><i class="ti ti-book-2" style="font-size:11px;vertical-align:-1px"></i> '+location+'</span>'+
+    '</div>'+
+    '<div class="lookup-how"><div class="lookup-how-lbl"><i class="ti ti-hand-finger" style="font-size:12px"></i> Cách tra bảng</div>'+howto+'</div>'+
+    tableHtml+
+    (note?'<div class="lookup-note"><b>Ghi chú:</b> '+note+'</div>':'')+
+  '</div>';
+}
+
+function mkStep(label,title,color,tagStyle,tagTxt,content){
+  return '<div class="step"><div class="step-hd" onclick="togS(this)">'+
+    '<div class="snb" style="background:'+color+'">'+label+'</div>'+
+    '<h3>'+title+'</h3>'+
+    '<span class="stag" style="'+tagStyle+'">'+tagTxt+'</span>'+
+    '<i class="ti ti-chevron-down chev"></i></div>'+
+    '<div class="step-body">'+content+'</div></div>';
+}
+function tr2(label,sym,val,unit){
+  return '<tr><td class="L">'+label+'</td><td class="sym">'+sym+'</td><td class="val">'+(val!==''&&val!==undefined?val:'–')+'</td><td style="font-family:var(--mono);font-size:.76rem;color:var(--muted)">'+unit+'</td></tr>';
+}
+function mco(grp,ci,label,correct){
+  return '<div class="mcq-opt" id="mco-'+grp+'-'+ci+'" onclick="pickMCQ(\''+grp+'\','+ci+','+correct+')">'+
+    '<span class="mkey">'+String.fromCharCode(65+ci)+'</span><span>'+label+'</span></div>';
+}
+function rowD(id,label,hint,ans,tol,unit){
+  ANS['ci-'+id]=null;
+  return '<tr><td class="L"><b>'+label+'</b><br><span style="font-size:.72rem;color:var(--muted);font-family:var(--mono)">= '+hint+'</span></td>'+
+    '<td style="font-size:.76rem;color:#aaa;font-family:var(--mono)">→ ?</td>'+
+    '<td><div style="display:flex;align-items:center;gap:5px">'+
+    '<input class="ci" id="ci-'+id+'" type="number" step="any" oninput="chkCI(\''+id+'\','+ans+','+tol+')">'+
+    '<span class="chip" id="ck-ci-'+id+'"></span></div></td>'+
+    '<td style="font-family:var(--mono);font-size:.76rem;color:var(--muted)">'+unit+'</td></tr>';
+}
+
+function buildCard(s,i){
+  /* ── Tính sẵn các giá trị đúng ── */
+  var isDinh=s.isDinh||(s.WL!==''&&!isNaN(parseFloat(s.WL)));
+  var W=parseFloat(s.W)||0, WL=parseFloat(s.WL)||0, WP=parseFloat(s.WP)||0;
+  var del=parseFloat(s.del)||2.68, g=parseFloat(s.g)||18;
+  var A=isDinh?+(WL-WP).toFixed(2):0;
+  var B=isDinh?+((W-WP)/A).toFixed(3):null;
+  var gk=+(g/(1+0.01*W)).toFixed(3);
+  var e=+(del*gw/gk-1).toFixed(4);
+  var G=+(0.01*W*del/e).toFixed(3);
+  var gbh=+((del+e)*gw/(1+e)).toFixed(3);
+  var gdn=+((del-1)*gw/(1+e)).toFixed(3);
+  var n=+(e/(1+e)*100).toFixed(2);
+
+  /* Tên đất đúng */
+  var tenDat_ans=isDinh?(A<7?'Á cát':A<=17?'Á sét':'Sét'):'Đất rời';
+  /* MCQ index */
+  var q_loai_ans=isDinh?0:1;
+  var q_ten_ans=isDinh?(A<7?0:A<=17?1:2):-1;
+  /* Trạng thái */
+  var ttDat='', ttIdx=0, isGood=true;
+  if(isDinh){
+    var bs=A<7?[['Rắn cứng (B<0)',0],['Dẻo (0≤B≤1)',1],['Chảy (B>1)',2]]:
+             [['Rắn cứng (B<0)',0],['Nửa cứng (0–0.25)',1],['Dẻo cứng (0.25–0.5)',2],['Dẻo mềm (0.5–0.75)',3],['Dẻo chảy (0.75–1)',4],['Chảy (B≥1)',5]];
+    if(A<7) ttIdx=B<0?0:B<=1?1:2; else ttIdx=B<0?0:B<0.25?1:B<0.5?2:B<0.75?3:B<1?4:5;
+    ttDat=bs[ttIdx][0].split(' ')[0]+(bs[ttIdx][0].split(' ')[1]?' '+bs[ttIdx][0].split(' ')[1]:'');
+    // Đất tốt: Rắn cứng (B<0), Nửa cứng (0–0.25), Dẻo cứng (0.25–0.5)
+    isGood = (A<7) ? (B<=1) : (B<0.5);
+  } else {
+    var N_=parseFloat(s.spt)||0;
+    var rs=[['Rất rời',0],['Rời',1],['Chặt vừa',2],['Chặt',3],['Rất chặt',4]];
+    ttIdx=N_<4?0:N_<10?1:N_<30?2:N_<50?3:4; ttDat=rs[ttIdx][0]; isGood=N_>8;
+  }
+  var gc=isGood?'background:#E8F5E9;color:#2E7D32':'background:#FFEBEE;color:#C62828';
+
+  /* ── BUILD HTML ── */
+  var wrap=document.createElement('div');
+  wrap.className='soil-card'; wrap.style.borderColor=LC[i];
+
+  /* HEADER */
+  var hd='<div class="soil-card-hd" style="background:'+LC[i]+'18;border-color:'+LC[i]+'">'+
+    '<div class="soil-dot" style="background:'+LC[i]+'"></div>'+
+    '<div><div class="soil-card-title">Lớp '+(i+1)+' &nbsp;–&nbsp; '+(s.name||'Lớp '+(i+1))+'</div>'+
+    '<div class="soil-card-sub">'+(s.sh?'Số hiệu #'+s.sh+' &nbsp;·&nbsp; ':'')+'h = '+(s.h>0?s.h+'m':'∞')+' &nbsp;·&nbsp; '+(isDinh?'Đất dính':'Đất rời')+'</div></div>'+
+    '<span class="soil-card-badge" id="badge-good-'+i+'" style="background:#f0ede9;color:#aaa">Chưa đánh giá</span>'+
+  '</div>';
+
+  /* STEP A – SỐ LIỆU TRA ĐƯỢC */
+  var stepA=mkStep('A','Bảng số liệu địa chất lớp '+(i+1),LC[i],'background:#E3F2FD;color:#1565C0','Số liệu đề bài',
+    '<div class="theory"><div class="theory-lbl"><i class="ti ti-book" style="font-size:12px"></i> Ghi nhớ</div>'+
+    'Đây là số liệu tra từ bảng địa chất ĐHXD (hoặc từ đề bài). Đọc kỹ và ghi nhớ các giá trị gốc trước khi tính toán. '+
+    (isDinh?'Đất dính: có W<sub>L</sub>, W<sub>P</sub> → dùng tính chỉ số dẻo A và độ sệt B.':'Đất rời: không có W<sub>L</sub>, W<sub>P</sub> → dùng SPT N hoặc e₀ để xác định trạng thái.')+
+    '</div>'+
+    '<table class="tbl"><thead><tr><th class="L">Chỉ tiêu</th><th>Ký hiệu</th><th>Giá trị</th><th>Đơn vị</th></tr></thead><tbody>'+
+    tr2('Độ ẩm tự nhiên','W',s.W,'%')+tr2('Dung trọng tự nhiên','γ',s.g,'kN/m³')+tr2('Tỷ trọng hạt','Δ',s.del,'–')+
+    (isDinh?tr2('Giới hạn chảy','W<sub>L</sub>',s.WL,'%')+tr2('Giới hạn dẻo','W<sub>P</sub>',s.WP,'%'):'<tr><td class="L" colspan="4" style="color:#aaa;font-style:italic">Đất rời — không có W<sub>L</sub>, W<sub>P</sub></td></tr>')+
+    tr2('Góc ma sát trong','φ',s.phi,'°')+tr2('Lực dính đơn vị','c',s.c,'kPa')+tr2('SPT N','N',s.spt,'búa')+tr2('Xuyên tĩnh','q<sub>c</sub>',s.qc,'MPa')+
+    '</tbody></table>');
+
+  /* STEP B – TÊN ĐẤT */
+  var bTen=''; // nội dung step B
+  bTen+='<div class="mcq-wrap"><div class="mcq-q">📌 Câu 1: Lớp '+(i+1)+' thuộc nhóm đất nào?'+(isDinh?' <span style="font-size:.75rem;color:var(--muted)">(Có W<sub>L</sub>='+WL+'%, W<sub>P</sub>='+WP+'%)</span>':' <span style="font-size:.75rem;color:var(--muted)">(Không có W<sub>L</sub>, W<sub>P</sub>)</span>')+'</div>'+
+    '<div class="mcq-opts g2c">'+mco('loai'+i,0,'Đất dính — có W<sub>L</sub>, W<sub>P</sub>',q_loai_ans)+mco('loai'+i,1,'Đất rời — không có W<sub>L</sub>, W<sub>P</sub>',q_loai_ans)+'</div></div>';
+
+  if(isDinh){
+    // Highlight hàng phù hợp với đất này
+    var hi22 = isDinh ? (A<7?1:A<=17?2:3) : 0;
+    var b22rows = '<table class="lookup-tbl"><thead><tr>'+
+      '<th class="L">Tên đất</th>'+
+      '<th>Chỉ số dẻo A = W<sub>L</sub> – W<sub>P</sub> (%)</th>'+
+      '<th>Đặc điểm</th></tr></thead><tbody>'+
+      '<tr'+(hi22===1?' class="hi"':'')+'><td class="L">Á cát</td><td>A &lt; 7</td><td>Ít dính, gần đất rời</td></tr>'+
+      '<tr'+(hi22===2?' class="hi"':'')+'><td class="L">Á sét</td><td>7 ≤ A ≤ 17</td><td>Dính vừa</td></tr>'+
+      '<tr'+(hi22===3?' class="hi"':'')+'><td class="L">Sét</td><td>A &gt; 17</td><td>Dính cao, co ngót nhiều</td></tr>'+
+      '</tbody></table>';
+    bTen += mkLookupTable(
+      'Bảng phân loại đất dính theo chỉ số dẻo A',
+      'Bảng 2.2 — TCVN 9362:2012 (Tiêu chuẩn thiết kế nền nhà và công trình)',
+      'Trang 7 · Hướng dẫn đồ án 2022 (HD_DANM_PVA)',
+      '① Tính <b>A = W<sub>L</sub> – W<sub>P</sub></b> &nbsp;→&nbsp; ② So sánh A với ngưỡng phân loại &nbsp;→&nbsp; ③ Đọc tên đất ở cột trái. Hàng được tô vàng ứng với lớp đất này.',
+      b22rows,
+      'A là chỉ số dẻo Atterberg. Đơn vị: %. Nếu A < 0 thì đất không phải đất dính (kiểm tra lại số liệu).'
+    );
+    bTen+='<div class="ans-row"><span class="ans-label">📌 Câu 2: Tính chỉ số dẻo <b>A = W<sub>L</sub> – W<sub>P</sub></b> (dùng W<sub>L</sub>='+WL+'%, W<sub>P</sub>='+WP+'% từ bảng số liệu) = ?</span>'+
+      '<input class="ans-inp" id="qA'+i+'" type="number" step="0.1" placeholder="?" oninput="chkQ(\'qA'+i+'\','+A+',0.15)">'+
+      '<span class="ans-unit">%</span><span class="chip" id="ckA'+i+'"></span></div>';
+    bTen+='<div class="mcq-wrap" style="margin-top:10px"><div class="mcq-q">📌 Câu 3: Dựa vào A vừa tính, tên đất lớp '+(i+1)+' là? <span style="font-size:.73rem;color:var(--muted)">(A&lt;7→Á cát · 7≤A≤17→Á sét · A&gt;17→Sét)</span></div>'+
+      '<div class="mcq-opts g3c">'+mco('ten'+i,0,'Á cát<br><small>(A&lt;7)</small>',q_ten_ans)+mco('ten'+i,1,'Á sét<br><small>(7≤A≤17)</small>',q_ten_ans)+mco('ten'+i,2,'Sét<br><small>(A&gt;17)</small>',q_ten_ans)+'</div></div>';
+  } else {
+    var hiRoi = phiV<29?0:phiV<32?1:phiV<35?2:3;
+    var roiTblRows = '<table class="lookup-tbl"><thead><tr>'+
+      '<th class="L">Loại cát</th><th>φ (°)</th><th>Thành phần hạt đặc trưng</th><th>q<sub>c</sub> MPa</th></tr></thead><tbody>'+
+      '<tr'+(hiRoi===0?' class="hi"':'')+'><td class="L">Cát nhỏ / Cát bột</td><td>&lt; 29°</td><td>Hạt &gt;0.10mm chiếm &gt;75%</td><td>1–3</td></tr>'+
+      '<tr'+(hiRoi===1?' class="hi"':'')+'><td class="L">Cát vừa</td><td>29–32°</td><td>Hạt &gt;0.25mm chiếm &gt;50%</td><td>3–8</td></tr>'+
+      '<tr'+(hiRoi===2?' class="hi"':'')+'><td class="L">Cát to</td><td>32–35°</td><td>Hạt &gt;0.5mm chiếm &gt;50%</td><td>8–15</td></tr>'+
+      '<tr'+(hiRoi===3?' class="hi"':'')+'><td class="L">Cát thô / Sỏi</td><td>≥ 35°</td><td>Hạt &gt;2mm chiếm &gt;50%</td><td>&gt;15</td></tr>'+
+      '</tbody></table>';
+    bTen += mkLookupTable(
+      'Bảng phân loại đất rời (cát) theo φ và thành phần hạt',
+      'Bảng 3.2 — TCVN 9362:2012',
+      'Trang 9 · Hướng dẫn đồ án 2022',
+      '① Xác định thành phần hạt từ thí nghiệm rây &nbsp;→&nbsp; ② Hoặc dùng φ từ bảng tra ĐHXD &nbsp;→&nbsp; ③ Đọc tên loại cát. Hàng vàng ứng với lớp đất này.',
+      roiTblRows,
+      'Phân loại chính xác nhất dựa vào đường cong phân bố hạt (thí nghiệm rây). φ chỉ dùng để ước lượng nhanh khi không có số liệu hạt.'
+    );
+    var phiV=parseFloat(s.phi)||30;
+    var roiOpts=['Cát nhỏ / Cát bột (φ&lt;29°)','Cát vừa (29°≤φ&lt;32°)','Cát to (32°≤φ&lt;35°)','Cát thô / Sỏi (φ≥35°)'];
+    var roiAns=phiV<29?0:phiV<32?1:phiV<35?2:3;
+    bTen+='<div class="mcq-wrap"><div class="mcq-q">📌 Câu 2: Với φ = '+s.phi+'°, đây là loại cát gì?</div>'+
+      '<div class="mcq-opts g2c">'+roiOpts.map(function(o,ci){return mco('ten'+i,ci,o,roiAns);}).join('')+'</div></div>';
+  }
+  var stepB=mkStep('B','Xác định tên đất lớp '+(i+1),LC[i],'background:#FFF8E1;color:#FF8F00','Phân loại',bTen);
+
+  /* STEP C – TRẠNG THÁI */
+  var bTT='';
+  if(isDinh){
+    bTT+='<div class="fml-box"><div class="fml-title">Công thức độ sệt B — Bảng 2.4 TCVN</div>'+
+      '<div class="frow"><em>B</em> = (W – W<sub>P</sub>) / (W<sub>L</sub> – W<sub>P</sub>) = (W – W<sub>P</sub>) / A</div></div>';
+    // Build bảng 2.4 với highlight theo B
+    var b24rows;
+    if(A<7){
+      var hiAC = B<0?0:B<=1?1:2;
+      b24rows = '<table class="lookup-tbl"><thead><tr>'+
+        '<th class="L">Trạng thái (Á cát)</th><th>Điều kiện độ sệt B</th><th>Đánh giá</th></tr></thead><tbody>'+
+        '<tr'+(hiAC===0?' class="hi"':'')+'><td class="L">Rắn cứng</td><td>B &lt; 0</td><td>Tốt</td></tr>'+
+        '<tr'+(hiAC===1?' class="hi"':'')+'><td class="L">Dẻo</td><td>0 ≤ B ≤ 1</td><td>Tốt→Yếu</td></tr>'+
+        '<tr'+(hiAC===2?' class="hi"':'')+'><td class="L">Chảy</td><td>B &gt; 1</td><td>Yếu</td></tr>'+
+        '</tbody></table>';
+    } else {
+      var hiAS = B<0?0:B<0.25?1:B<0.5?2:B<0.75?3:B<1?4:5;
+      b24rows = '<table class="lookup-tbl"><thead><tr>'+
+        '<th class="L">Trạng thái (Á sét, Sét)</th><th>Điều kiện B</th><th>Đánh giá</th></tr></thead><tbody>'+
+        '<tr'+(hiAS===0?' class="hi"':'')+'><td class="L">Rắn cứng</td><td>B &lt; 0</td><td>✅ Tốt</td></tr>'+
+        '<tr'+(hiAS===1?' class="hi"':'')+'><td class="L">Nửa cứng</td><td>0.00 ≤ B &lt; 0.25</td><td>✅ Tốt</td></tr>'+
+        '<tr'+(hiAS===2?' class="hi"':'')+'><td class="L">Dẻo cứng</td><td>0.25 ≤ B &lt; 0.50</td><td>✅ Tốt</td></tr>'+
+        '<tr'+(hiAS===3?' class="hi"':'')+'><td class="L">Dẻo mềm</td><td>0.50 ≤ B &lt; 0.75</td><td>✅ Tốt</td></tr>'+
+        '<tr'+(hiAS===4?' class="hi"':'')+'><td class="L">Dẻo chảy</td><td>0.75 ≤ B &lt; 1.00</td><td>⚠️ Yếu</td></tr>'+
+        '<tr'+(hiAS===5?' class="hi"':'')+'><td class="L">Chảy</td><td>B ≥ 1.00</td><td>⚠️ Yếu</td></tr>'+
+        '</tbody></table>';
+    }
+    bTT += mkLookupTable(
+      'Bảng phân loại trạng thái đất dính theo độ sệt B',
+      'Bảng 2.4 — TCVN 9362:2012',
+      'Trang 8 · Hướng dẫn đồ án 2022',
+      '① Tính <b>B = (W – W<sub>P</sub>) / A</b> &nbsp;→&nbsp; ② Chọn bảng phù hợp (Á cát hoặc Á sét/Sét) &nbsp;→&nbsp; ③ So sánh B với ngưỡng &nbsp;→&nbsp; ④ Đọc tên trạng thái. Hàng vàng = lớp đất này.',
+      b24rows,
+      'B là độ sệt (consistency index). B âm = đất cứng hơn giới hạn dẻo. Đất tốt khi B < 0.75 (Á sét/Sét) hoặc B ≤ 1 (Á cát).'
+    );
+    bTT+='<div class="ans-row"><span class="ans-label">📌 Câu 4: Tính độ sệt <b>B = (W – W<sub>P</sub>) / A</b> — dùng W, W<sub>P</sub>, A đã biết = ?</span>'+
+      '<input class="ans-inp" id="qB'+i+'" type="number" step="0.001" placeholder="?" oninput="chkQ(\'qB'+i+'\','+B+',0.005)">'+
+      '<span class="ans-unit"></span><span class="chip" id="ckB'+i+'"></span></div>';
+    var ttOpts=A<7?[['Rắn cứng (B&lt;0)',0],['Dẻo (0≤B≤1)',1],['Chảy (B&gt;1)',2]]:
+      [['Rắn cứng (B&lt;0)',0],['Nửa cứng (0–0.25)',1],['Dẻo cứng (0.25–0.5)',2],['Dẻo mềm (0.5–0.75)',3],['Dẻo chảy (0.75–1)',4],['Chảy (B≥1)',5]];
+    bTT+='<div class="mcq-wrap" style="margin-top:10px"><div class="mcq-q">📌 Câu 5: Dựa vào B vừa tính, trạng thái đất lớp '+(i+1)+' là?</div>'+
+      '<div class="mcq-opts g2c">'+ttOpts.map(function(o,ci){return mco('tt'+i,ci,o[0],ttIdx);}).join('')+'</div></div>';
+  } else {
+    var N_=parseFloat(s.spt)||0;
+    var hiSPT = N_<4?0:N_<10?1:N_<30?2:N_<50?3:4;
+    var sptRows = '<table class="lookup-tbl"><thead><tr>'+
+      '<th class="L">Trạng thái</th><th>SPT (N búa)</th><th>Đánh giá</th><th>φ thường gặp</th></tr></thead><tbody>'+
+      '<tr'+(hiSPT===0?' class="hi"':'')+'><td class="L">Rất rời</td><td>N &lt; 4</td><td>⚠️ Yếu</td><td>&lt; 28°</td></tr>'+
+      '<tr'+(hiSPT===1?' class="hi"':'')+'><td class="L">Rời</td><td>4 ≤ N &lt; 10</td><td>⚠️ Yếu</td><td>28–30°</td></tr>'+
+      '<tr'+(hiSPT===2?' class="hi"':'')+'><td class="L">Chặt vừa</td><td>10 ≤ N &lt; 30</td><td>✅ Tốt</td><td>30–35°</td></tr>'+
+      '<tr'+(hiSPT===3?' class="hi"':'')+'><td class="L">Chặt</td><td>30 ≤ N &lt; 50</td><td>✅ Tốt</td><td>35–40°</td></tr>'+
+      '<tr'+(hiSPT===4?' class="hi"':'')+'><td class="L">Rất chặt</td><td>N ≥ 50</td><td>✅ Tốt</td><td>&gt; 40°</td></tr>'+
+      '</tbody></table>';
+    bTT += mkLookupTable(
+      'Bảng phân loại trạng thái đất rời theo SPT',
+      'Bảng 3.1 — TCVN 9351:2012 (Phương pháp xuyên tiêu chuẩn)',
+      'Trang 15 · Hướng dẫn đồ án 2022',
+      '① Đọc giá trị <b>SPT N</b> từ bảng số liệu địa chất &nbsp;→&nbsp; ② Tìm hàng có khoảng N phù hợp &nbsp;→&nbsp; ③ Đọc tên trạng thái. Hàng vàng = lớp đất này.',
+      sptRows,
+      'SPT N là số búa đóng thí nghiệm xuyên tiêu chuẩn (búa/30cm). Đất tốt khi N ≥ 10. Đất rất rời (N<4) không được đặt móng trực tiếp.'
+    );
+    var rsOpts=[['Rất rời (N&lt;4)',0],['Rời (4–10)',1],['Chặt vừa (10–30)',2],['Chặt (30–50)',3],['Rất chặt (≥50)',4]];
+    bTT+='<div class="mcq-wrap"><div class="mcq-q">📌 Câu 4: SPT N = '+N_+' → Trạng thái đất lớp '+(i+1)+' là?</div>'+
+      '<div class="mcq-opts g2c">'+rsOpts.map(function(o,ci){return mco('tt'+i,ci,o[0],ttIdx);}).join('')+'</div></div>';
+  }
+  // Tiêu chí đất tốt/yếu + MCQ sinh viên tự đánh giá
+  var goodAns_i = isGood ? 0 : 1;
+  bTT += '<div style="margin-top:14px">';
+  bTT += '<div class="theory" style="margin-bottom:8px"><div class="theory-lbl"><i class="ti ti-bulb" style="font-size:12px"></i> Tiêu chí đánh giá đất tốt / yếu</div>';
+  if(isDinh){
+    bTT += '<b>Đất dính</b> — dựa vào độ sệt B và loại đất:<br>';
+    if(A<7){
+      bTT += '✅ <b>Đất tốt (Á cát)</b>: B ≤ 1 (Rắn cứng · Dẻo) — đủ khả năng chịu tải<br>';
+      bTT += '⚠️ <b>Đất yếu (Á cát)</b>: B &gt; 1 (Chảy) — mất ổn định';
+    } else {
+      bTT += '✅ <b>Đất tốt (Á sét/Sét)</b>: B &lt; 0.5 (Rắn cứng · Nửa cứng · Dẻo cứng) — đủ cứng, biến dạng nhỏ<br>';
+      bTT += '⚠️ <b>Đất yếu (Á sét/Sét)</b>: B ≥ 0.5 (Dẻo mềm · Dẻo chảy · Chảy) — mềm, lún lớn';
+    }
+  } else {
+    bTT += '<b>Đất rời</b> — dựa vào SPT N:<br>';
+    bTT += '✅ <b>Đất tốt</b>: N &gt; 10 (Chặt vừa · Chặt · Rất chặt) — đủ chặt, sức chịu tải tốt<br>';
+    bTT += '⚠️ <b>Đất yếu</b>: N ≤ 10 (Rất rời · Rời) — hạt lỏng lẻo, dễ lún, không đặt móng trực tiếp';
+  }
+  bTT += '</div>';
+  bTT += '<div class="mcq-wrap"><div class="mcq-q">📌 Câu 6: Theo em, lớp '+(i+1)+' là đất gì?</div>'+
+    '<div class="mcq-opts g2c">'+
+    mco('good'+i, 0, '✅ Đất tốt — đủ điều kiện đặt móng trực tiếp', goodAns_i)+
+    mco('good'+i, 1, '⚠️ Đất yếu — cần xử lý hoặc tránh đặt móng', goodAns_i)+
+    '</div></div>';
+  bTT += '</div>';
+  var stepC=mkStep('C','Xác định trạng thái đất lớp '+(i+1),LC[i],'background:#E8F5E9;color:#2E7D32','Tính toán',bTT);
+
+  /* STEP D – CHỈ TIÊU DẪN XUẤT */
+  var bD='<div class="fml-box"><div class="fml-title">Bộ công thức tính chỉ tiêu dẫn xuất (γ_w = 9.81 kN/m³)</div>'+
+    '<div class="frow"><em>γ_k</em> = γ/(1 + 0.01·W) &nbsp;&nbsp;&nbsp; <em>e₀</em> = Δ·γ_w/γ_k – 1</div>'+
+    '<div class="frow"><em>G</em> = 0.01·W·Δ/e₀ &nbsp;&nbsp;&nbsp; <em>γ_bh</em> = (Δ+e₀)·γ_w/(1+e₀)</div>'+
+    '<div class="frow"><em>γ_dn</em> = (Δ–1)·γ_w/(1+e₀) &nbsp;&nbsp;&nbsp; <em>n</em> = e₀/(1+e₀) × 100%</div></div>'+
+    '<div class="earth-box"><i class="ti ti-pencil" style="font-size:13px;vertical-align:-2px"></i> <b>Tự tính bằng tay</b> (máy tính cầm tay), rồi điền kết quả vào ô. Hệ thống kiểm tra tự động với sai số cho phép ±0.05.</div>'+
+    '<table class="tbl"><thead><tr>'+
+    '<th class="L" style="min-width:160px">Chỉ tiêu</th>'+
+    '<th style="min-width:200px">Công thức thay số</th>'+
+    '<th style="min-width:120px">Kết quả của bạn</th>'+
+    '<th>Đơn vị</th></tr></thead><tbody>'+
+    rowD('gk-'+i,'γ<sub>k</sub> — TL riêng khô',
+      'γ / (1 + 0.01·W)',gk,0.05,'kN/m³')+
+    rowD('e-'+i,'e₀ — Hệ số rỗng tự nhiên',
+      'Δ·γ<sub>w</sub> / γ<sub>k</sub> – 1',e,0.005,'')+
+    rowD('G-'+i,'G — Độ bão hòa',
+      '0.01·W·Δ / e₀',G,0.02,'')+
+    rowD('gbh-'+i,'γ<sub>bh</sub> — TL bão hòa',
+      '(Δ + e₀)·γ<sub>w</sub> / (1+e₀)',gbh,0.05,'kN/m³')+
+    rowD('gdn-'+i,'γ<sub>dn</sub> — TL đẩy nổi',
+      '(Δ – 1)·γ<sub>w</sub> / (1+e₀)',gdn,0.05,'kN/m³')+
+    rowD('n-'+i,'n — Độ rỗng',
+      'e₀ / (1+e₀) × 100',n,0.1,'%')+
+    '</tbody></table>';
+  var stepD=mkStep('D','Tính chỉ tiêu cơ lý dẫn xuất lớp '+(i+1),LC[i],'background:var(--Plt);color:var(--Pdk)','Điền số',bD);
+
+  wrap.innerHTML=hd+'<div class="soil-card-body">'+stepA+stepB+stepC+stepD+'</div>';
+  return wrap;
+}
+
 
 /* ══ TẢI TRỌNG ══ */
 function updN(){
@@ -915,9 +1311,10 @@ function saveM05(){
     // Địa chất
     var soils=[];
     for(var i=1;i<=4;i++){
-      soils.push({name:sv('s'+i+'-name'),h:gv('s'+i+'-h'),spt:gv('s'+i+'-spt'),g:gv('s'+i+'-g'),
+      var x=SOILS3[i-1]||{};
+      soils.push({sh:x.sh||'',name:sv('s'+i+'-name'),h:gv('s'+i+'-h'),spt:gv('s'+i+'-spt'),g:gv('s'+i+'-g'),
         phi:gv('s'+i+'-phi'),c:gv('s'+i+'-c'),gdn:gv('s'+i+'-gdn'),E0:gv('s'+i+'-E0'),
-        qc:gv('s'+i+'-qc'),B:sv('s'+i+'-B')});
+        qc:gv('s'+i+'-qc'),B:sv('s'+i+'-B'),W:x.W,del:x.del,WL:x.WL,WP:x.WP,isDinh:!!x.isDinh,ep:x.ep||null});
     }
     d.soils=soils;
     // Phương án
@@ -968,7 +1365,7 @@ window.onload=function(){
     var p3=JSON.parse(localStorage.getItem('nmong_p3')||'{}');
     var p1=JSON.parse(localStorage.getItem('nmong_p1')||'{}');
     // Tải trọng: ưu tiên p3, không thì lấy p1
-    var src=p3.N0tt?p3:p1;
+    var src=p3; // móng cọc có đề/tải/địa chất RIÊNG, không lấy từ Phần 1
     if(src.N0tt)document.getElementById('N0tt').value=src.N0tt;
     if(src.M0tt)document.getElementById('M0tt').value=src.M0tt;
     if(src.Q0tt)document.getElementById('Q0tt').value=src.Q0tt;
@@ -979,7 +1376,7 @@ window.onload=function(){
     if(src.lc)document.getElementById('lc').value=src.lc;
     if(src.mnn)document.getElementById('mnn').value=src.mnn;
     // Địa chất
-    var geoSrc=p3.soils?p3:(p1.soils?p1:{});
+    var geoSrc=p3.soils?p3:{};
     if(geoSrc.soils){
       geoSrc.soils.forEach(function(s,i){
         var n=i+1;
@@ -996,6 +1393,12 @@ window.onload=function(){
         if(s.B)document.getElementById('s'+n+'-B').value=s.B;
       });
     }
+    // Dựng lại bảng tra + thẻ phân tích từ số hiệu đã lưu (không ghi đè ô đã sửa)
+    if(p3.soils){
+      p3.soils.forEach(function(x,i){if(i<4&&x&&x.sh){var q=NM.soil(x.sh,x.h,x.name,i);if(q){q.name=x.name||q.name;SOILS3[i]=q;}}});
+    }
+    buildTra3();
+    if(SOILS3.some(function(q){return q&&q.g;}))confirm3(true,true);
     if(p3.hm){document.getElementById('hm-chon').value=p3.hm;document.getElementById('hm-ref').value=p3.hm;CACHE.hm_chon=p3.hm;}
     if(p3.z_mui)document.getElementById('z-mui').value=p3.z_mui;
     if(p3.coc_td)document.getElementById('coc-td').value=p3.coc_td;
