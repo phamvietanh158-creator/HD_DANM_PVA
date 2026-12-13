@@ -658,6 +658,7 @@ input[readonly]{background:var(--Plt);color:var(--Pdk);font-weight:700;font-fami
         <div class="g3" style="margin-bottom:10px">
           <div class="fg"><div class="fl">Chiều dày đệm cát h<sub>đ</sub></div><div class="fi"><input type="number" id="hd" placeholder="VD: 1.8" oninput="calcDemCat()"><span class="ut">m</span></div></div>
           <div class="fg"><div class="fl">γ đệm cát</div><div class="fi"><input type="number" id="g-dem" value="18.8" oninput="calcDemCat()"><span class="ut">kN/m³</span></div></div>
+          <div class="fg"><div class="fl">E₀ đệm cát (đất rời, chọn)</div><div class="fi"><input type="number" id="E0-dem" value="35" step="1" title="Đệm cát đầm chặt: E₀ ≈ 30–40 MPa (chọn theo độ chặt)"><span class="ut">MPa</span></div></div>
           <div class="fg"><div class="fl">b×l móng (đã chọn)</div><div class="fi"><input type="number" id="b-dem" placeholder="b" oninput="calcDemCat()" style="width:60px"><span style="margin:0 4px">×</span><input type="number" id="l-dem" placeholder="l" oninput="calcDemCat()" style="width:60px"><span class="ut">m</span></div></div>
         </div>
         <div class="g3" style="margin-bottom:12px">
@@ -1227,7 +1228,7 @@ function lunCalc(b,l,hiUse){
   // Nền gia cố đệm cát (PA2): đệm thay đất dưới đáy móng trên chiều dày h_đ, E₀ đệm = 35 MPa, PP2 (như file Excel)
   var hdem=(M02_DEM||gv('hd')>0&&M02_DEM)?gv('hd'):0;
   if(hdem>0){
-    var L2=[],cush={name:'Đệm cát',top:hm,bot:hm+hdem,g:gv('g-dem')||18.5,E0:gv('E0-dem')||35,ep:null};
+    var L2=[],cush={name:'Đệm cát',top:hm,bot:hm+hdem,g:gv('g-dem')||18.5,E0:gv('E0-dem')||35,ep:null,dem:true};
     L.forEach(function(s){
       if(s.bot<=hm||s.top>=hm+hdem){L2.push(s);return;}
       if(s.top<hm)L2.push({name:s.name,top:s.top,bot:hm,g:s.g,E0:s.E0,ep:s.ep});

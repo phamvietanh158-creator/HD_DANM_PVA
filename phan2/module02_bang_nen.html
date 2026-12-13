@@ -709,6 +709,7 @@ input[readonly]{background:var(--Plt);color:var(--Pdk);font-weight:700;font-fami
         <div class="g3" style="margin-bottom:10px">
           <div class="fg"><div class="fl">Chiều dày đệm cát h<sub>đ</sub> (m)</div><div class="fi"><input type="number" id="hd_b" placeholder="VD: 1.8" oninput="calcDemCat_b()"><span class="ut">m</span></div></div>
           <div class="fg"><div class="fl">γ đệm cát (kN/m³)</div><div class="fi"><input type="number" id="g_dem_b" value="18.8" oninput="calcDemCat_b()"><span class="ut">kN/m³</span></div></div>
+          <div class="fg"><div class="fl">E₀ đệm cát (đất rời, chọn)</div><div class="fi"><input type="number" id="E0_dem_b" value="35" step="1" title="Đệm cát đầm chặt: E₀ ≈ 30–40 MPa (chọn theo độ chặt)"><span class="ut">MPa</span></div></div>
           <div class="fg"><div class="fl">b móng đã chọn (m)</div><div class="fi"><input type="number" id="b_dem_b" placeholder="b" oninput="calcDemCat_b()"><span class="ut">m</span></div></div>
         </div>
         <div class="g3" style="margin-bottom:12px">
@@ -1253,7 +1254,7 @@ function lunCalcB(b,hiUse){
   var L=layersB(),hiMax=(hiUse>0)?hiUse:b/4;
   var hdem=gv('hd_b');  // đã nhập đệm cát ở mục 2.x ⇒ tính lún nền gia cố đệm cát (đệm thay đất dưới đáy móng, E0=35 MPa, PP2 như Excel)
   if(hdem>0){
-    var L2=[],cush={name:'Đệm cát',top:hm,bot:hm+hdem,g:gv('g_dem_b')||18.8,E0:35,ep:null};
+    var L2=[],cush={name:'Đệm cát',top:hm,bot:hm+hdem,g:gv('g_dem_b')||18.8,E0:gv('E0_dem_b')||35,ep:null};
     L.forEach(function(s){
       if(s.bot<=hm||s.top>=hm+hdem){L2.push(s);return;}
       if(s.top<hm)L2.push({name:s.name,top:s.top,bot:hm,g:s.g,E0:s.E0,ep:s.ep});
