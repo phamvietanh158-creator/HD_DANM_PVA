@@ -902,7 +902,7 @@ var RN_DATA=[
 
 // ═══ VẬT LIỆU: VL_BT (Rb cọc kPa), VL_THEP (Rs, Fct cốt dọc); ANS, CACHE, SOILS ═══
 var VL_BT={B22_5:{Rb:13000},B25:{Rb:14500},B30:{Rb:17000},B35:{Rb:19500}};
-var VL_THEP={'4d14':{Rs:280000,Fct:6.16},'4d16':{Rs:365000,Fct:8.04},'4d18':{Rs:365000,Fct:10.18},'4d20':{Rs:365000,Fct:12.57}};
+var VL_THEP={'4d14':{Rs:280000,Fct:6.16},'4d16':{Rs:365000,Fct:8.04},'4d18':{Rs:365000,Fct:10.18},'4d20':{Rs:365000,Fct:12.57},'4d16a2':{Rs:280000,Fct:8.04},'4d18a2':{Rs:280000,Fct:10.18},'4d20a2':{Rs:280000,Fct:12.57}};
 
 var ANS={};var CACHE={};var SOILS=[];
 
@@ -1398,7 +1398,7 @@ function calcTC(){
   CACHE['ans_Mmax-van']=Mvan;CACHE['ans_Mmax-cau']=Mcau;CACHE['ans_Mmax-tc']=Mmax;
   var h0c=+(Dc/1000-0.035).toFixed(3);
   CACHE['ans_h0c']=h0c;
-  var Rs=365000; // AIII
+  var Rs=((VL_THEP[(JSON.parse(localStorage.getItem('nmong_p3')||'{}')).coc_thep]||VL_THEP['4d16'])).Rs; // kPa, theo thép cọc đã chọn ở M01
   var Fa=+(Mmax/(0.9*Rs*h0c)*10000).toFixed(2);
   CACHE['ans_Fa-yc']=Fa;
   var h=document.getElementById('tc-formula-hint');
@@ -1409,7 +1409,7 @@ function calcTC(){
     '<div class="frow">M<sub>cau</sub> = 0.0429×'+q+'×'+L+'² = <em>'+Mcau+' kN·m</em></div>'+
     '<div class="frow">M<sub>max,TC</sub> = Max = <em>'+Mmax.toFixed(2)+' kN·m</em></div>'+
     '<div class="frow">h₀<sub>c</sub> = '+Dc+'/1000 – 0.035 = <em>'+h0c+' m</em></div>'+
-    '<div class="frow">F<sub>a,yc</sub> = '+Mmax.toFixed(2)+'/(0.9×365×'+h0c+')×10000 = <em>'+Fa+' cm²</em></div>';
+    '<div class="frow">F<sub>a,yc</sub> = '+Mmax.toFixed(2)+'/(0.9×'+(Rs/1000)+'×'+h0c+')×10000 = <em>'+Fa+' cm²</em></div>';
   // TC result
   var box=document.getElementById('tc-result');
   if(Fct>0){
