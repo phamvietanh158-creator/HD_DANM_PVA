@@ -198,8 +198,8 @@ input[readonly]{background:var(--Vlt);color:var(--Vdk);font-weight:700;font-fami
 
         <div class="g3" style="margin-bottom:10px">
           <div class="fg"><div class="fl">N₀<sup>tt</sup> tại chân cột (kN)</div><input type="number" id="N0tt-p0" placeholder="?"></div>
-          <div class="fg"><div class="fl">M<sub>x</sub><sup>tt</sup> tại đáy đài (kN·m)</div><input type="number" id="Mx-p0" placeholder="?"></div>
-          <div class="fg"><div class="fl">M<sub>y</sub><sup>tt</sup> (kN·m, nếu có)</div><input type="number" id="My-p0" placeholder="0" value="0"></div>
+          <div class="fg"><div class="fl">M<sub>x</sub><sup>tt</sup> (kN·m, nếu có; Pi theo y)</div><input type="number" id="Mx-p0" placeholder="0"></div>
+          <div class="fg"><div class="fl">M<sub>y</sub><sup>tt</sup> tại đáy đài (kN·m; Pi theo x)</div><input type="number" id="My-p0" placeholder="0" value="0"></div>
         </div>
         <div class="g3" style="margin-bottom:10px">
           <div class="fg"><div class="fl">n<sub>c</sub> số cọc</div><input type="number" id="nc-p0" placeholder="?" oninput="buildP0Table()"></div>
@@ -1271,7 +1271,7 @@ window.onload=function(){
     var d=JSON.parse(localStorage.getItem('nmong_p3')||'{}');
     // Tải trọng
     if(d.N0tt)document.getElementById('N0tt-p0').value=d.N0tt;
-    if(d.M0tt)document.getElementById('Mx-p0').value=d.M0tt;
+    if(d.M0tt){document.getElementById('My-p0').value=d.M0tt;document.getElementById('Mx-p0').value=0;} // M quanh trục y (như Excel Mytc)
     if(d.bc)document.getElementById('bc').value=d.bc;
     if(d.lc)document.getElementById('ac').value=d.lc;
     // Cọc

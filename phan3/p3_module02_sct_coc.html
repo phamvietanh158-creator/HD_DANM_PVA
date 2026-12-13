@@ -577,7 +577,7 @@ input[readonly]{background:var(--Vlt);color:var(--Vdk);font-weight:700;font-fami
     </div>
     <div class="fml-box">
       <div class="ftitle">Công thức 3-11 — Lực dọc tác dụng lên cọc thứ i</div>
-      <div class="frow"><em>P<sub>i</sub></em> = N/n<sub>c</sub> + M<sub>x</sub>·y<sub>i</sub>/Σy<sub>i</sub>² + M<sub>y</sub>·x<sub>i</sub>/Σx<sub>i</sub>²</div>
+      <div class="frow"><em>P<sub>i</sub></em> = N/n<sub>c</sub> + M·x<sub>i</sub>/Σx<sub>i</sub>² (mô men M₀ quanh trục y, x dọc theo phương mô men — như Excel)</div>
       <div class="frow">N = N₀<sup>tc</sup> + G<sub>đài</sub> (G<sub>đài</sub> = 20·B·L·h<sub>m</sub>) &nbsp;·&nbsp; M<sub>đài</sub> = M₀<sup>tc</sup> (file Excel bộ môn bỏ qua Q₀)</div>
     </div>
 
@@ -1317,7 +1317,7 @@ function calcPi(){
   var Pmax=-Infinity,Pmin=Infinity;
   coords.forEach(function(c,i){
     var xi=c[0],yi=c[1];
-    var Pi=N/n+(sumY2>0?Mx*yi/sumY2:0);
+    var Pi=N/n+(sumX2>0?Mx*xi/sumX2:0); // M quanh trục y → theo x (như Excel, Mytc)
     var el=document.getElementById('Pi-'+(i+1));if(el)el.value=Pi.toFixed(1);
     if(Pi>Pmax)Pmax=Pi;if(Pi<Pmin)Pmin=Pi;
   });
