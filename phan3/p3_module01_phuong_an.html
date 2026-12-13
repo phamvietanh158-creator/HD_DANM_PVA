@@ -1324,9 +1324,8 @@ function saveM05(){
     d.Lc=CACHE.Lc||gv('Lc');
     d.L1=CACHE.L1||gv('L1-coc');
     d.z_mui=gv('z-mui');
-    d.coc_loai=sv('coc-loai');d.coc_td=sv('coc-td');d.coc_bt=sv('coc-bt');d.coc_thep=sv('coc-thep');
-    d.dai_bt=sv('dai-bt');d.dai_thep=sv('dai-thep');d.abv_dai=gv('abv-dai');
-    d.pa_lop_mui=sv('pa-lop-mui');d.kl_pa=sv('kl-pa');
+    [['coc_loai','coc-loai'],['coc_td','coc-td'],['coc_bt','coc-bt'],['coc_thep','coc-thep'],['dai_bt','dai-bt'],['dai_thep','dai-thep'],['pa_lop_mui','pa-lop-mui'],['kl_pa','kl-pa']].forEach(function(k){var v=sv(k[1]);if(v!==''&&v!=null)d[k[0]]=v;});
+    d.abv_dai=gv('abv-dai');
     localStorage.setItem('nmong_p3',JSON.stringify(d));
     // Show summary
     buildSummary(d);
